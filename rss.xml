@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Gabriel Carvalho Silva - Blog</title>
+    <link>https://umgabrielcarvalho.me/blog.html</link>
+    <description>Personal website, notes on software architecture, systems, and life.</description>
+    <language>en</language>
+    <item>
+      <title>Tutorial de Shell — Edição Installfest</title>
+      <link>https://umgabrielcarvalho.me/blog/tutorial-de-shell.html</link>
+      <guid>https://umgabrielcarvalho.me/blog/tutorial-de-shell.html</guid>
+      <pubDate>Thu, 16 Oct 2025 00:00:00 +0000</pubDate>
+      <description>Introdução prática ao terminal, bash, estrutura de arquivos Linux, shell scripting e gerenciadores de pacotes.</description>
+    </item>
+    <item>
+      <title>Why you could be contributing</title>
+      <link>https://umgabrielcarvalho.me/blog/why-you-could-contribute.html</link>
+      <guid>https://umgabrielcarvalho.me/blog/why-you-could-contribute.html</guid>
+      <pubDate>Wed, 15 Oct 2025 00:00:00 +0000</pubDate>
+      <description>The "useful" reasons and the "heart" reasons to put energy into community and outreach work.</description>
+    </item>
+    <item>
+      <title>Pilot</title>
+      <link>https://umgabrielcarvalho.me/blog/pilot.html</link>
+      <guid>https://umgabrielcarvalho.me/blog/pilot.html</guid>
+      <pubDate>Tue, 14 Oct 2025 00:00:00 +0000</pubDate>
+      <description>On moving 20 times, vita motu constat, intentionality, and why this blog exists.</description>
+    </item>
+  </channel>
+</rss>

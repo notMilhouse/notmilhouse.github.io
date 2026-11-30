@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive character sheet &amp; resume of Gabriel Carvalho Silva — Backend &amp; Distributed Systems Engineer.">
+    <title>Resume · Gabriel Carvalho Silva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="Gabriel Carvalho Silva — Blog RSS" href="rss.xml">
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body class="page-resume">
+    <div class="site-shell">
+        <aside class="sidebar" aria-label="Site navigation">
+            <div class="sidebar-brand">
+                <a class="brand-link" href="index.html">~/gabriel</a>
+                <p class="brand-host">umgabrielcarvalho.me</p>
+            </div>
+            <div class="ascii-rule" aria-hidden="true"></div>
+            <nav>
+                <ul class="nav-list">
+                    <li><span class="nav-prompt" aria-hidden="true"> </span><a href="index.html">home</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="about.html">whoami</a></li>
+<li class="is-active"><span class="nav-prompt" aria-hidden="true">&gt;</span><a href="resume.html" aria-current="page">resume</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="blog.html">blog</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="outreach.html">outreach</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="contact.html">contact</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="https://www.youtube.com/@umgabrielcarvalho" target="_blank" rel="noopener noreferrer">youtube<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+                </ul>
+            </nav>
+            <div class="ascii-rule" aria-hidden="true"></div>
+            <div class="sidebar-meta">
+                <a href="resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
+                <a href="rss.xml">[rss]</a>
+            </div>
+        </aside>
+
+        <div class="main-column">
+            <main id="content">
+                <div class="rpg-sheet">
+    <!-- Profile Header / Character Sheet Banner -->
+    <section class="sheet-banner" aria-label="Resume header">
+        <div class="sheet-banner-top">
+            <div>
+                <p class="sheet-eyebrow">:: CHARACTER SHEET // RESUME 2026</p>
+                <h1>Gabriel Carvalho Silva</h1>
+                <p class="sheet-class">ROLE: Backend &amp; Distributed Systems Engineer</p>
+            </div>
+            <a class="term-btn term-btn--primary" href="resources/resume/main.pdf" target="_blank" rel="noopener noreferrer" download="resume_gabriel_carvalho_silva.pdf">
+                [ &darr; Download PDF ]
+            </a>
+        </div>
+
+        <div class="sheet-specs">
+            <div>
+                <span class="spec-label">Primary Focus</span>
+                <span class="spec-value">Distributed Systems &amp; Architecture</span>
+            </div>
+            <div>
+                <span class="spec-label">Experience</span>
+                <span class="spec-value">5 years in software engineering</span>
+            </div>
+            <div>
+                <span class="spec-label">Spoken Languages</span>
+                <span class="spec-value">Portuguese (Native) · English (C2 / TOEFL 113)</span>
+            </div>
+            <div>
+                <span class="spec-label">Location</span>
+                <span class="spec-value">Brazil · Remote</span>
+            </div>
+        </div>
+
+        <p class="sheet-summary">
+            Software Engineer building high-performance distributed systems across Kotlin, Java, and Go ecosystems.
+            Focused on software architecture, legacy modernization, high-throughput messaging, developer experience &amp; platform engineering, and spec-driven / agentic AI development workflows.
+        </p>
+    </section>
+
+    <hr class="ascii-divider ascii-divider--double" aria-hidden="true">
+
+    <!-- Core Competencies Radar Section -->
+    <section aria-labelledby="sec-competencies">
+        <div class="section-bar">
+            <div>
+                <h2 id="sec-competencies">01. Core Competencies</h2>
+                <p class="section-sub">Qualitative overview of engineering focus areas and tools. Select any vertex to see where each area was applied.</p>
+            </div>
+            <div class="btn-group" role="group" aria-label="Switch competency chart view">
+                <button type="button" class="term-btn is-active" data-radar-mode="domains">[ domains ]</button>
+                <button type="button" class="term-btn" data-radar-mode="tools">[ tools ]</button>
+            </div>
+        </div>
+
+        <div class="radar-grid">
+            <div class="radar-stage">
+                <svg id="radar-svg" class="radar-svg" viewBox="0 0 460 330" role="img" aria-label="Qualitative radar chart of engineering competencies"></svg>
+            </div>
+
+            <div class="stat-inspector" id="stat-inspector" aria-live="polite">
+                <div>
+                    <div class="stat-inspector-head">
+                        <h3 class="stat-inspector-title" id="stat-title">Distributed Systems</h3>
+                        <span class="stat-inspector-context" id="stat-context">ClassPass · iFood</span>
+                    </div>
+                    <p class="stat-inspector-desc" id="stat-desc"></p>
+                </div>
+                <div class="stat-inspector-tags" id="stat-tags"></div>
+                <p class="stat-inspector-hint">Hover or click any vertex on the chart to inspect details and filter matching roles below.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="ascii-divider" aria-hidden="true">
+
+    <!-- Equipment & Stack Filter -->
+    <section aria-labelledby="sec-inventory">
+        <div class="section-bar">
+            <div>
+                <h2 id="sec-inventory">02. Equipment &amp; Stack</h2>
+                <p class="section-sub">Select a technology or practice to highlight matching roles in the timeline below.</p>
+            </div>
+            <button type="button" class="term-btn" id="clear-skill-filter" hidden>[ clear filter ]</button>
+        </div>
+
+        <div class="inventory-groups">
+            <div class="inventory-row">
+                <span class="inventory-cat">languages</span>
+                <div class="inventory-tags">
+                    <button type="button" class="skill-btn" data-skill="kotlin">Kotlin</button>
+                    <button type="button" class="skill-btn" data-skill="java">Java</button>
+                    <button type="button" class="skill-btn" data-skill="go">Go</button>
+                    <button type="button" class="skill-btn" data-skill="python">Python</button>
+                    <button type="button" class="skill-btn" data-skill="sql">SQL</button>
+                    <button type="button" class="skill-btn" data-skill="shell">Shell</button>
+                    <button type="button" class="skill-btn" data-skill="cpp">C++</button>
+                </div>
+            </div>
+            <div class="inventory-row">
+                <span class="inventory-cat">architecture &amp; practices</span>
+                <div class="inventory-tags">
+                    <button type="button" class="skill-btn" data-skill="microservices">Microservices</button>
+                    <button type="button" class="skill-btn" data-skill="event-driven">Event-Driven</button>
+                    <button type="button" class="skill-btn" data-skill="ddd">DDD</button>
+                    <button type="button" class="skill-btn" data-skill="protobuf">Protobuf</button>
+                    <button type="button" class="skill-btn" data-skill="platform-dx">Platform Eng &amp; DX</button>
+                    <button type="button" class="skill-btn" data-skill="agentic-ai">Agentic &amp; Spec-Driven Dev</button>
+                </div>
+            </div>
+            <div class="inventory-row">
+                <span class="inventory-cat">infra &amp; cloud</span>
+                <div class="inventory-tags">
+                    <button type="button" class="skill-btn" data-skill="kafka">Kafka</button>
+                    <button type="button" class="skill-btn" data-skill="aws">AWS (SQS/SNS)</button>
+                    <button type="button" class="skill-btn" data-skill="docker">Docker</button>
+                    <button type="button" class="skill-btn" data-skill="observability">Datadog / Grafana</button>
+                    <button type="button" class="skill-btn" data-skill="mqtt">MQTT / IoT</button>
+                    <button type="button" class="skill-btn" data-skill="ci-cd">CI/CD</button>
+                </div>
+            </div>
+            <div class="inventory-row">
+                <span class="inventory-cat">databases</span>
+                <div class="inventory-tags">
+                    <button type="button" class="skill-btn" data-skill="postgresql">PostgreSQL</button>
+                    <button type="button" class="skill-btn" data-skill="scylladb">ScyllaDB</button>
+                    <button type="button" class="skill-btn" data-skill="redis">Redis</button>
+                    <button type="button" class="skill-btn" data-skill="flyway">Flyway</button>
+                </div>
+            </div>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+    </section>
+
+    <hr class="ascii-divider" aria-hidden="true">
+
+    <!-- Experience & Education Timeline -->
+    <section aria-labelledby="sec-timeline">
+        <div class="section-bar">
+            <div>
+                <h2 id="sec-timeline">03. Experience &amp; Education Timeline</h2>
+                <p class="section-sub">Switch between concise CV roles and full history (including earlier research &amp; data internships).</p>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="term-btn is-active" data-lore-mode="core">[ core cv ]</button>
+                <button type="button" class="term-btn" data-lore-mode="full">[ full history ]</button>
+                <button type="button" class="term-btn" id="toggle-all-quests">[ expand all ]</button>
+            </div>
+        </div>
+
+        <ol class="quest-timeline" id="quest-timeline">
+            <!-- ClassPass -->
+            <li class="quest-node" data-kind="main" data-lore="core" data-skills="kotlin microservices event-driven ddd protobuf aws postgresql sql agentic-ai platform-dx">
+                <details class="quest-details" open>
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">Software Engineer @ ClassPass</span>
+                            <span class="quest-date">Mar 2026 — Present</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[EXPERIENCE]</span>
+                            <span class="muted">Remote</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li><strong>Architecture &amp; Legacy Modernization:</strong> Spearheaded refactoring of legacy flows to support multi-tenant architectures, enabling reuse of core business logic across diverse data shapes in a Kotlin microservices ecosystem.</li>
+                            <li><strong>Event-Driven Systems:</strong> Architected asynchronous workflows with AWS SQS/SNS, dead-letter queues, and strict delivery guarantees for a configurable cancellation policy engine and pass-based booking resolutions.</li>
+                            <li><strong>DDD &amp; Contracts:</strong> Restructured Protobuf service contracts applying DDD and the Open-Closed Principle, establishing schema evolution best practices across teams.</li>
+                            <li><strong>Data Integration:</strong> Engineered tracking and BI integration pipelines bridging transactional microservices with analytical data layers.</li>
+                            <li><strong>Technical Leadership:</strong> Accelerated ramp-up time by 50% to own end-to-end technical designs, squad coordination, bug bashes, and technical book clubs.</li>
+                        </ul>
+                        <div class="quest-stack">
+                            <span data-tag="kotlin">Kotlin</span>
+                            <span>Dropwizard</span>
+                            <span data-tag="postgresql">PostgreSQL</span>
+                            <span data-tag="aws">AWS (SQS/SNS)</span>
+                            <span data-tag="protobuf">Protobuf</span>
+                            <span data-tag="microservices">Microservices</span>
+                            <span data-tag="ddd">DDD</span>
+                            <span data-tag="event-driven">Event-Driven</span>
+                            <span data-tag="agentic-ai">Agentic &amp; Spec-Driven Dev</span>
+                        </div>
+                    </div>
+                </details>
+            </li>
+
+            <!-- Foretellix -->
+            <li class="quest-node" data-kind="main" data-lore="core" data-skills="python shell aws kotlin cpp platform-dx">
+                <details class="quest-details">
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">Application Engineer @ Foretellix</span>
+                            <span class="quest-date">Oct 2024 — Mar 2026</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[EXPERIENCE]</span>
+                            <span class="muted">Remote</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li><strong>Lead Technical Integration:</strong> Orchestrated custom data integration infrastructures for enterprise clients (Toyota, Nvidia), translating high-level requirements into architectural specs.</li>
+                            <li><strong>Cloud Architecture:</strong> Designed scalable execution environments on AWS integrating simulation platforms (Carla) with proprietary software for high availability.</li>
+                            <li><strong>Developer Experience &amp; Automation:</strong> Built a custom OpenDRIVE (<code>.xodr</code>) DOM-like map manipulation API and automation suite to programmatically query and edit simulation maps.</li>
+                            <li><strong>Cross-Functional Liaison:</strong> Bridged internal engineering teams and external stakeholders on impact assessments and delivery timelines.</li>
+                        </ul>
+                        <div class="quest-stack">
+                            <span>ASAM OpenScenario 2</span>
+                            <span data-tag="cpp">C++</span>
+                            <span data-tag="python">Python</span>
+                            <span data-tag="shell">Shell</span>
+                            <span data-tag="aws">AWS</span>
+                            <span>React</span>
+                            <span data-tag="kotlin">Kotlin</span>
+                            <span data-tag="platform-dx">Platform Eng &amp; DX</span>
+                        </div>
+                    </div>
+                </details>
+            </li>
+
+            <!-- Bachelor Thesis -->
+            <li class="quest-node" data-kind="side" data-lore="core" data-skills="kotlin microservices ddd mqtt postgresql docker sql">
+                <details class="quest-details">
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">Bachelor Thesis — IoT Smart Scale Architecture</span>
+                            <span class="quest-date">Aug 2025 — Dec 2025</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[THESIS PROJECT]</span>
+                            <span class="muted">University of São Paulo (USP)</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li><strong>End-to-End System Design:</strong> Architected a complete IoT solution using Domain-Driven Design (DDD) and Hexagonal Architecture for strict decoupling and testability.</li>
+                            <li><strong>Implementation:</strong> Built an MQTT broker (Mosquitto) for real-time ESP32 device messaging, Spring Boot/Kotlin backend, PostgreSQL persistence, and embedded face recognition via TensorFlow Lite.</li>
+                        </ul>
+                        <div class="quest-stack">
+                            <span data-tag="mqtt">ESP32 / MQTT</span>
+                            <span data-tag="kotlin">Kotlin</span>
+                            <span>Spring Boot</span>
+                            <span data-tag="postgresql">PostgreSQL</span>
+                            <span data-tag="docker">Docker</span>
+                            <span data-tag="ddd">DDD / Hexagonal</span>
+                            <span>TensorFlow Lite</span>
+                        </div>
+                    </div>
+                </details>
+            </li>
+
+            <!-- IEA USP-RP (Full History) -->
+            <li class="quest-node" data-kind="side" data-lore="extra" hidden data-skills="python postgresql sql docker ci-cd shell">
+                <details class="quest-details">
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">Data Engineer Intern @ IEA — USP RP</span>
+                            <span class="quest-date">May 2024 — Oct 2024</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[INTERNSHIP]</span>
+                            <span class="muted">Ribeirão Preto, Brazil</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li><strong>99% Query Speedup:</strong> Redesigned complex database schemas (normalization, targeted denormalization, and indexing) cutting query execution from 5+ minutes to under 2 seconds.</li>
+                            <li><strong>Cost-Optimized Infrastructure:</strong> Provisioned and secured an on-premises Linux server on repurposed hardware hosting visualization dashboards and CI/CD pipelines.</li>
+                            <li>Built custom educational data dashboards using Python and R.</li>
+                        </ul>
+                        <div class="quest-stack">
+                            <span data-tag="shell">Linux</span>
+                            <span data-tag="python">Python</span>
+                            <span>R</span>
+                            <span data-tag="postgresql">PostgreSQL</span>
+                            <span data-tag="docker">Docker</span>
+                            <span data-tag="ci-cd">CI/CD</span>
+                        </div>
+                    </div>
+                </details>
+            </li>
+
+            <!-- BRICS TU Braunschweig (Full History) -->
+            <li class="quest-node" data-kind="side" data-lore="extra" hidden data-skills="python platform-dx">
+                <details class="quest-details">
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">Data Engineer Intern @ BRICS — TU Braunschweig</span>
+                            <span class="quest-date">Aug 2023 — Feb 2024</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[INTERNSHIP]</span>
+                            <span class="muted">Braunschweig, Germany</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li><strong>DSL &amp; Developer Experience:</strong> Engineered a Python-based Domain-Specific Language encapsulating complex domain logic so non-technical researchers could independently run scalable data analysis pipelines.</li>
+                        </ul>
+                        <div class="quest-stack">
+                            <span data-tag="python">Python</span>
+                            <span>Pandas</span>
+                            <span data-tag="platform-dx">Platform Eng &amp; DX</span>
+                        </div>
+                    </div>
+                </details>
+            </li>
+
+            <!-- PLRI TU Braunschweig (Full History) -->
+            <li class="quest-node" data-kind="side" data-lore="extra" hidden data-skills="python postgresql sql">
+                <details class="quest-details">
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">Full Stack Developer Intern @ PLRI — TU Braunschweig</span>
+                            <span class="quest-date">Aug 2023 — Feb 2024</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[INTERNSHIP]</span>
+                            <span class="muted">Braunschweig, Germany</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li>Developed a full-stack application (Python/FastAPI backend, PostgreSQL database, Vue.js web frontend, and Android app) for AI-aided horseshoe image diagnosis.</li>
+                        </ul>
+                        <div class="quest-stack">
+                            <span data-tag="python">Python / FastAPI</span>
+                            <span data-tag="postgresql">PostgreSQL</span>
+                            <span>Vue.js</span>
+                            <span>Android</span>
+                        </div>
+                    </div>
+                </details>
+            </li>
+
+            <!-- TU Braunschweig Exchange -->
+            <li class="quest-node" data-kind="edu" data-lore="core" data-skills="python">
+                <details class="quest-details">
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">Exchange Student @ TU Braunschweig</span>
+                            <span class="quest-date">Mar 2023 — Mar 2024</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[EDUCATION]</span>
+                            <span class="muted">Germany · 1-year international exchange</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li>Completed an academic exchange year in Germany while contributing to two applied research labs (BRICS &amp; PLRI).</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- iFood -->
+            <li class="quest-node" data-kind="main" data-lore="core" data-skills="kotlin java go microservices event-driven kafka aws postgresql scylladb redis flyway observability platform-dx sql">
+                <details class="quest-details">
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">Software Engineer Intern @ iFood (Financial Services)</span>
+                            <span class="quest-date">Feb 2021 — Jan 2023</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[EXPERIENCE]</span>
+                            <span class="muted">Remote</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li><strong>Resilient Scale:</strong> Designed fault-tolerant, event-driven financial systems on Kafka processing millions of daily transactions with low latency.</li>
+                            <li><strong>Developer Experience &amp; Platform Engineering:</strong> Engineered a shared error-handling DSL library adopted across services to standardize user feedback, improve developer ergonomics, and promote safe platform-wide adoption.</li>
+                            <li><strong>Legacy Modernization:</strong> Migrated legacy payment microservices into modern, resilient Kotlin/Spring Boot services with zero business disruption.</li>
+                            <li><strong>Database Evolution &amp; Observability:</strong> Managed zero-downtime migrations (Flyway, PostgreSQL, ScyllaDB) and integrated Datadog/Grafana alerting to reduce payment failure MTTR.</li>
+                        </ul>
+                        <div class="quest-stack">
+                            <span data-tag="kotlin">Kotlin</span>
+                            <span data-tag="java">Java</span>
+                            <span data-tag="go">Go</span>
+                            <span>Spring Boot</span>
+                            <span data-tag="kafka">Kafka</span>
+                            <span data-tag="aws">AWS</span>
+                            <span data-tag="postgresql">PostgreSQL</span>
+                            <span data-tag="scylladb">ScyllaDB</span>
+                            <span data-tag="redis">Redis</span>
+                            <span data-tag="flyway">Flyway</span>
+                            <span data-tag="observability">Datadog / Grafana</span>
+                            <span data-tag="platform-dx">Platform Eng &amp; DX</span>
+                        </div>
+                    </div>
+                </details>
+            </li>
+
+            <!-- USP -->
+            <li class="quest-node" data-kind="edu" data-lore="core" data-skills="java python cpp sql shell">
+                <details class="quest-details">
+                    <summary>
+                        <div class="quest-head">
+                            <span class="quest-title">B.Sc. in Computer Science @ University of São Paulo (USP)</span>
+                            <span class="quest-date">Mar 2020 — Dec 2025</span>
+                        </div>
+                        <div class="quest-sub">
+                            <span class="quest-kind">[EDUCATION]</span>
+                            <span class="muted">Ribeirão Preto, Brazil</span>
+                            <span class="quest-toggle-hint"></span>
+                        </div>
+                    </summary>
+                    <div class="quest-body">
+                        <ul>
+                            <li>Six-year B.Sc. journey including an exchange year in Germany, teaching mentorship across core CS courses, and founding multiple student-led study communities.</li>
+                            <li><strong>Leadership:</strong> Octobit Junior — Head of Projects (2024–2025) · Computer Science Week — Head Director (2020–2021).</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+        </ol>
+    </section>
+
+    <hr class="ascii-divider" aria-hidden="true">
+
+    <!-- Languages, Certifications & Leadership -->
+    <section aria-labelledby="sec-achievements">
+        <div class="section-bar">
+            <h2 id="sec-achievements">04. Languages, Certifications &amp; Leadership</h2>
+        </div>
+
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <p class="achievement-title">[*] English (C2) &amp; Portuguese (Native)</p>
+                <p class="achievement-meta">TOEFL iBT: 113 / 120</p>
+                <p class="achievement-desc">Native Portuguese speaker; fluent C2-level English used daily for technical design docs, distributed international teams, and public writing.</p>
+            </div>
+            <div class="achievement-card">
+                <p class="achievement-title">[#] Competitive Programming — 2nd Place</p>
+                <p class="achievement-meta">High School Programming Competition</p>
+                <p class="achievement-desc">Awarded 2nd place in regional programming competition; co-founded GEMPRO competitive coding study group at USP-RP.</p>
+            </div>
+            <div class="achievement-card">
+                <p class="achievement-title">[+] Community &amp; Academic Leadership</p>
+                <p class="achievement-meta">Founder · Head of Projects · Volunteer Teacher</p>
+                <p class="achievement-desc">Founded CS Academic League (2025), Head of Projects @ Octobit Junior, Head Director @ CS Week, and volunteer math teacher @ <a href="outreach.html">Hypatia</a>.</p>
+            </div>
+            <div class="achievement-card">
+                <p class="achievement-title">[~] International Academic Exchange</p>
+                <p class="achievement-meta">TU Braunschweig · Germany (2023–2024)</p>
+                <p class="achievement-desc">Completed a 1-year Computer Science exchange year in Germany alongside two applied research engineering internships (BRICS &amp; PLRI).</p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="ascii-divider" aria-hidden="true">
+
+    <!-- Professional References -->
+    <section aria-labelledby="sec-references">
+        <div class="section-bar">
+            <h2 id="sec-references">05. Professional References</h2>
+        </div>
+        <ul class="references-list">
+            <li><strong>Cristiano Hahn</strong> — Senior Software Engineer @ iFood <span class="muted">(contact in PDF)</span></li>
+            <li><strong>Danilo de Luca</strong> — Senior Software Engineer @ ClassPass · <a href="https://www.linkedin.com/in/danilopereiradeluca" target="_blank" rel="noopener noreferrer">linkedin<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+            <li><strong>Mohamed Fasil Ahamed</strong> — Application Engineering Manager @ Foretellix · <a href="https://www.linkedin.com/in/mohamed-fasil-syed-ahamed-7a146789/" target="_blank" rel="noopener noreferrer">linkedin<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+            <li><strong>Gianmarco Macaro</strong> — Application Engineering Director @ Foretellix · <a href="https://www.linkedin.com/in/gianmarco-macaro-a213367b/" target="_blank" rel="noopener noreferrer">linkedin<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+    </section>
+</div>
+
+            </main>
+
+            <footer class="site-footer">
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <p>&copy; 2026 Gabriel Carvalho Silva · vanilla html/css · <a href="rss.xml">rss</a></p>
+            </footer>
+        </div>
+    </div>
+    <script src="js/resume.js" defer></script>
+</body>
+</html>

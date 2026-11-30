@@ -1,43 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="css/reset.css">
-    <link href="https://fonts.googleapis.com/css?family=Fira Mono" rel="stylesheet">
+    <meta name="description" content="Essays, technical notes, and tutorials by Gabriel Carvalho Silva.">
+    <title>Blog · Gabriel Carvalho Silva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="Gabriel Carvalho Silva — Blog RSS" href="rss.xml">
     <link rel="stylesheet" href="css/style.css">
-    <title>Gabriel Carvalho Silva</title>
+    
 </head>
-
-<body>
-    <main>
-        <header>
-            <ul class="menu">
-                <li><a href="index.html">home</a></li>
-                <li><a href="about.html">whoami</a></li>
-                <li><a href="blog.html">blog</a></li>
-                <li><a href="contact.html">contact me</a></li>
-                <li><a href="outreach.html">outreach & community</a></li>
-                <li><a target="_blank" href="https://www.youtube.com/@umgabrielcarvalho">youtube</a></li>
-                <li><a target="_blank" href="resources/resume/main.pdf">resume</a></li>
-            </ul>
-        </header>
-        <div class="content">
-            <div class="text">
-                <h1>Blog</h1>
-                <p>Here you will find a bit about me and what I do.</p>
+<body class="page-blog">
+    <div class="site-shell">
+        <aside class="sidebar" aria-label="Site navigation">
+            <div class="sidebar-brand">
+                <a class="brand-link" href="index.html">~/gabriel</a>
+                <p class="brand-host">umgabrielcarvalho.me</p>
             </div>
-            <ul class="menu">
-                <li><a href="blog_pilot.html">[english] - pilot</a></li>
-                <li><a href="blog_contribute.html">[english] - why you could contribute</a></li>
-                <li><a href="tutorial_shell.html">[português] - tutorial de shell</a></li>
-            </ul>
+            <div class="ascii-rule" aria-hidden="true"></div>
+            <nav>
+                <ul class="nav-list">
+                    <li><span class="nav-prompt" aria-hidden="true"> </span><a href="index.html">home</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="about.html">whoami</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="resume.html">resume</a></li>
+<li class="is-active"><span class="nav-prompt" aria-hidden="true">&gt;</span><a href="blog.html" aria-current="page">blog</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="outreach.html">outreach</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="contact.html">contact</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="https://www.youtube.com/@umgabrielcarvalho" target="_blank" rel="noopener noreferrer">youtube<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+                </ul>
+            </nav>
+            <div class="ascii-rule" aria-hidden="true"></div>
+            <div class="sidebar-meta">
+                <a href="resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
+                <a href="rss.xml">[rss]</a>
+            </div>
+        </aside>
+
+        <div class="main-column">
+            <main id="content">
+                <section class="blog-index">
+    <header class="section-head">
+        <h1>Blog</h1>
+        <p class="lead">Essays, technical notes, and tutorials in English and Portuguese. (<span id="post-count">3</span> posts · <a href="rss.xml">RSS feed</a>)</p>
+    </header>
+
+    <div class="filter-bar" role="group" aria-label="Filter posts by language">
+        <span class="filter-label">lang:</span>
+        <button type="button" class="term-btn is-active" data-lang-filter="all">[ all ]</button>
+        <button type="button" class="term-btn" data-lang-filter="en">[ en ]</button>
+        <button type="button" class="term-btn" data-lang-filter="pt">[ pt ]</button>
+    </div>
+
+    <hr class="ascii-divider" aria-hidden="true">
+
+    <ul class="post-list" id="post-list">
+        <li class="post-item" data-lang="pt" data-tags="linux shell tutorial">
+  <div class="post-item-head">
+    <time datetime="2025-10-16">2025-10-16</time>
+    <span class="lang-badge">[pt]</span>
+    <a class="post-link" href="blog/tutorial-de-shell.html">Tutorial de Shell — Edição Installfest</a>
+  </div>
+  <p class="post-summary">Introdução prática ao terminal, bash, estrutura de arquivos Linux, shell scripting e gerenciadores de pacotes.</p>
+  <div class="post-item-meta">8 min read <span class="tag">#linux</span> <span class="tag">#shell</span> <span class="tag">#tutorial</span></div>
+</li>
+<li class="post-item" data-lang="en" data-tags="community career outreach">
+  <div class="post-item-head">
+    <time datetime="2025-10-15">2025-10-15</time>
+    <span class="lang-badge">[en]</span>
+    <a class="post-link" href="blog/why-you-could-contribute.html">Why you could be contributing</a>
+  </div>
+  <p class="post-summary">The &quot;useful&quot; reasons and the &quot;heart&quot; reasons to put energy into community and outreach work.</p>
+  <div class="post-item-meta">2 min read <span class="tag">#community</span> <span class="tag">#career</span> <span class="tag">#outreach</span></div>
+</li>
+<li class="post-item" data-lang="en" data-tags="life writing essentialism">
+  <div class="post-item-head">
+    <time datetime="2025-10-14">2025-10-14</time>
+    <span class="lang-badge">[en]</span>
+    <a class="post-link" href="blog/pilot.html">Pilot</a>
+  </div>
+  <p class="post-summary">On moving 20 times, vita motu constat, intentionality, and why this blog exists.</p>
+  <div class="post-item-meta">2 min read <span class="tag">#life</span> <span class="tag">#writing</span> <span class="tag">#essentialism</span></div>
+</li>
+    </ul>
+</section>
+
+            </main>
+
+            <footer class="site-footer">
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <p>&copy; 2026 Gabriel Carvalho Silva · vanilla html/css · <a href="rss.xml">rss</a></p>
+            </footer>
         </div>
-    </main>
-    <footer>
-        <p>&copy; 2025 by Gabriel Carvalho Silva</p>
-    </footer>
+    </div>
+    <script src="js/blog.js" defer></script>
 </body>
 </html>

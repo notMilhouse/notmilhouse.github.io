@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Introdução prática ao terminal, bash, estrutura de arquivos Linux, shell scripting e gerenciadores de pacotes.">
+    <title>Tutorial de Shell — Edição Installfest · Gabriel Carvalho Silva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="Gabriel Carvalho Silva — Blog RSS" href="../rss.xml">
+    <link rel="stylesheet" href="../css/style.css">
+    
+</head>
+<body class="page-post">
+    <div class="site-shell">
+        <aside class="sidebar" aria-label="Site navigation">
+            <div class="sidebar-brand">
+                <a class="brand-link" href="../index.html">~/gabriel</a>
+                <p class="brand-host">umgabrielcarvalho.me</p>
+            </div>
+            <div class="ascii-rule" aria-hidden="true"></div>
+            <nav>
+                <ul class="nav-list">
+                    <li><span class="nav-prompt" aria-hidden="true"> </span><a href="../index.html">home</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../about.html">whoami</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../resume.html">resume</a></li>
+<li class="is-active"><span class="nav-prompt" aria-hidden="true">&gt;</span><a href="../blog.html" aria-current="page">blog</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../outreach.html">outreach</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../contact.html">contact</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="https://www.youtube.com/@umgabrielcarvalho" target="_blank" rel="noopener noreferrer">youtube<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+                </ul>
+            </nav>
+            <div class="ascii-rule" aria-hidden="true"></div>
+            <div class="sidebar-meta">
+                <a href="../resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
+                <a href="../rss.xml">[rss]</a>
+            </div>
+        </aside>
+
+        <div class="main-column">
+            <main id="content">
+                <article class="prose post-article">
+    <p class="breadcrumb"><a href="../blog.html">&lt;- back to blog</a></p>
+    <header class="post-header">
+        <h1>Tutorial de Shell — Edição Installfest</h1>
+        <div class="post-meta">
+            <span>2025-10-16</span>
+            <span aria-hidden="true">·</span>
+            <span class="lang-badge">[pt-br]</span>
+            <span aria-hidden="true">·</span>
+            <span>8 min read</span>
+        </div>
+        <div class="post-tags"><span class="tag">#linux</span> <span class="tag">#shell</span> <span class="tag">#tutorial</span></div>
+    </header>
+    <hr class="ascii-divider ascii-divider--double" aria-hidden="true">
+    <nav class="post-toc" aria-label="Table of contents">
+<p class="toc-title">:: index</p>
+<ol>
+<li class="toc-l2"><a href="#introducao">Introdução</a></li>
+<li class="toc-l2"><a href="#terminal-prompt-linha-de-comando-shell-tantos-nomes">Terminal, prompt, linha de comando, shell, tantos nomes...</a></li>
+<li class="toc-l2"><a href="#o-shell">O Shell</a></li>
+<li class="toc-l3"><a href="#navegando-o-sistema">Navegando o sistema</a></li>
+<li class="toc-l3"><a href="#a-raiz-a-estrutura-basica-de-arquivos-linux-a-home-e-gerenciamento-de-diretorios">A raíz, a estrutura básica de arquivos Linux, a Home e gerenciamento de diretórios</a></li>
+<li class="toc-l3"><a href="#organizando-um-projeto">Organizando um projeto</a></li>
+<li class="toc-l2"><a href="#shell-scripting">Shell scripting</a></li>
+<li class="toc-l2"><a href="#programas-pacotes-e-gerenciadores-de-pacotes">Programas, pacotes e gerenciadores de pacotes</a></li>
+</ol>
+</nav>
+    <div class="post-body">
+        <h2 id="introducao">Introdução <a class="heading-anchor" href="#introducao" aria-label="Link to section">#</a></h2>
+<p>Quando conversamos com outras pessoas, utilizamos alguma língua. Essa língua, seja ela qual for, possui regras gramaticais, mas mais importante que isso, fornece vocabulário para expressar ideias, ações, objetos, etc.</p>
+<p>Esses elementos, aliados a uma boa articulação da gramática, possibilitam a comunicação entre pessoas e realização de tarefas em grupo, por exemplo.</p>
+<p>Inspirado nesse aspecto da nossa realidade, soluções tecnológicas seguem uma lógica muito parecido para criar uma ponte entre usuário e ferramenta (nesse caso, o computador).</p>
+<p>O computador foi criado como uma ferramenta para realizar diferças tarefas. Inicialmente tarefas ligadas a pesquisa e ciência, mas atualmente até lazer.</p>
+<p>Em suas primeiras versões, a interface de comunicação com um computador consistia de alavancas e botões para configurar como ele funcionária, e diferentes configurações de estados dessas peças geraravam resultados diferentes.</p>
+<p>Conforme o computador foi evoluindo, se tornando apto a tarefas mais complexas, interfaces que abstraíssem essa complexidade se tornaram necessárias.</p>
+<p>Para abstrair a camada física do computador, sistemas operacionais foram criados a fim de automatizar a gestão dos recursos de memória e processamento, por exemplo. Dessa forma, &quot;em cima&quot; do sistema operacional, algumas interfaces são implementadas para facilitar a utilização desses recursos por meio do SO.</p>
+<p>No caso do Linux, acima do Kernel (parte central do sistema responsável pela gestão dos recursos), está disponível uma coleção de chamadas de sistema que pode ser utilizada por programas para se comunicar com o SO. Essas chamadas de sistema são encapsuladas, por exemplo, pela biblioteca padrão da linguagem C. Permitindo que programas sejam escritos utilizando as funções dessa biblioteca.</p>
+<p>Para utilizar o SO e por fim a máquina, existe um programa que é executado por padrão na maioria dos sistemas Linux que se chama Shell. Shell significa concha, e tal qual uma concha, é como se o Shell encapsulasse, ou melhor, contivesse o sistema operacional por meio de comandos específicos.</p>
+<figure class="media-figure"><img src="../resources/shell_diagram.png" alt="Diagram of where the Shell stands in the communication flow between user and the machine" loading="lazy"><figcaption>Onde o Shell fica no fluxo de comunicação entre usuário e máquina</figcaption></figure>
+<p>O Shell é o que chamamos de uma interface por linha de comando (CLI) ou interface baseada em texto. Existem também interfaces gráficas (GUI) que costumam ser mais intuitivas para usuários novatos, porém mais limitadas para o interesse de usuários mais técnicos. Tal qual um clique pode significar a seleção de um arquivo ou fechar uma janela quando ocorre em cima de um ícone específico, em uma CLI comandos específicos realizam ações similares para alcançar os mesmos objetivos finais.</p>
+<p>Além disso, o Shell também é o nome que se dá a linguagem shell, muito utilizada para escrevar programas utilitários para o sistema.</p>
+<p>Nesse artigo vamos aprender sobre o shell, um pouco de como o Linux gerencia os programas disponíveis e como escrever scripts shell para criar utilitários simples. Apesar de introdutório, esse tutorial deveria ser suficiente para te ensinar os fundamentos necessários para começar o caminho na computação de forma com algumas vantagens.</p>
+<h2 id="terminal-prompt-linha-de-comando-shell-tantos-nomes">Terminal, prompt, linha de comando, shell, tantos nomes... <a class="heading-anchor" href="#terminal-prompt-linha-de-comando-shell-tantos-nomes" aria-label="Link to section">#</a></h2>
+<p>Com tantos termos, é fácil se perder. Então, de forma muito muito simples: Pense no terminal como uma janela onde você consegue ver a execução de outros programas, por exemplo o Shell. Essencialmente o terminal é um programa com interface gráfica e permite que você interaja com algum Shell.</p>
+<p>Linha de comando é o nome genérica para CLIs, e exemplos de CLIs são o promp de comando (cmd) do Windows, Shell do Linux ou MacOS ou o PowerShell também do Linux.</p>
+<p>Exemplos de terminal são o Terminal do Windows, gnome-terminal da interface gráfica GNOME do linux e o Terminal (muito muito criativos não é mesmo) do MacOS. Existem outros terminais mais completos, com outras funcionalidades, como por exemplo o Terminator, que permite a execução de diversas sessões ao Shell.</p>
+<p>Você talvez já deve ter escutado o termo &quot;bash&quot;. O Bash é uma versão do Shell, e existem várias. Eu pessoalmente uso o zsh, por ser mais moderno e possuir muitas opções de customização visual (afinal deixar o terminal colorido é bem legal).</p>
+<h2 id="o-shell">O Shell <a class="heading-anchor" href="#o-shell" aria-label="Link to section">#</a></h2>
+<p>Independente de qual Shell utilize, o básico se mantém o mesmo. Aqui vou abordar o bash, por ser o padrão na maioria das distribuições Linux. Mas, após esse tutorial, você estará apto(a) a ler a documentação de outras versões.</p>
+<p>Vamos então aprender a utilizar o Shell para navegar pela estrutura de arquivos do nosso sistema Linux, manipular diretórios (normalmente chamados de pastas em interfaces gráficas) e arquivos e bom... basicamente é só isso que fazemos num computador se você parar pra pensar. Mas, nesse caso, ao invés de vários cliques, vamos ver como ser eficientes com comandos básicos do Shell.</p>
+<h3 id="navegando-o-sistema">Navegando o sistema <a class="heading-anchor" href="#navegando-o-sistema" aria-label="Link to section">#</a></h3>
+<p>Ao abrir o terminal verá algo assim aparecendo:</p>
+<figure class="media-figure"><img src="../resources/shell_intro.png" alt="Prompt inicial do terminal" loading="lazy"></figure>
+<p>Esse texto com as informações mostradas na imagem é o que chamamos de promp to shell. Basicamente é um texto fixo que mostra algumas informações uteis e a partir de onde voce digita comandos e observa resultados.</p>
+<p>Um comando simples no Shell se parece com isso:</p>
+<figure class="media-figure"><img src="../resources/shell_sample.png" alt="Exemplo de comando no shell" loading="lazy"></figure>
+<p>Usamos o comando <code>cd</code>, que significa &quot;change directory&quot;, ou &quot;mude de diretório&quot;, para navegar entre as pastas do sistema a partir do diretório local.</p>
+<p>Assim como em interfaces gráficas temos botões, títulos de janelas e outras coisas, na CLI do Shell, temos algumas informações uteis. Por padrão teremos algo assim: <code>[usuario][maquina]:[diretório]$</code>. E, literalmente, cada campo expressa o que se espera, o nome do usuário que fez log in na máquina em questão, e então em qual diretório estamos.</p>
+<p>Ao utilizar o comando <code>ls</code>, conseguimos ver o que temos nesse diretório atual e ao usar o comando <code>cd</code> acompanhado do nome do diretório para onde queremos ir, alteramos o diretório atual e portanto o contexto de execução dos comandos. Ou seja, se executarmos novamente o comando <code>ls</code>, o resultado será referente ao novo diretório onde estamos agora.</p>
+<p>O comando <code>cd</code> pode receber caminhos absolutos, ou seja, o caminho completo do diretório que desejamos visitar a partir da raiz do sistema (que representamos por <code>/</code>), ou caminhos relativos ao diretório atual. Se queremos acessar algum diretório dentro do atual, basta colocar o nome dele, ou o caminho até ele a partir do diretório atual. Se queremos &quot;voltar&quot;, podemos utilizar então o diretório especial <code>..</code> que representa o diretório anterior, qualquer que seja. Dessa forma o Shell torna muito prático navegar mesmo sem saber de cor as pastas, ou diretórios que temos.</p>
+<p>O comando <code>ls</code> também pode receber como argumento um caminho absoluto ou relativo e então mostrar o que existe lá, algo muito útil para &quot;peak&quot;, ou melhor &quot;espiar&quot;, outros diretórios sem precisar sair de onde estamos.</p>
+<h3 id="a-raiz-a-estrutura-basica-de-arquivos-linux-a-home-e-gerenciamento-de-diretorios">A raíz, a estrutura básica de arquivos Linux, a Home e gerenciamento de diretórios <a class="heading-anchor" href="#a-raiz-a-estrutura-basica-de-arquivos-linux-a-home-e-gerenciamento-de-diretorios" aria-label="Link to section">#</a></h3>
+<p>O Linux possui uma estrutura de arquivos padrão muito intuitiva. Tudo começa no <code>/</code>, a partir dele temos alguns diretórios padrão.</p>
+<p>Cada um desses diretórios possui alguma utilidade para o sistema, em <code>bin</code> encontramos os binários, ou melhor, os programas executáveis do nosso sistema. É parecido com o &quot;Arquivos de programas&quot; do Windows, mas não exatamente a mesma coisa. O diretório <code>dev</code> se referece aos &quot;devices&quot;, ou &quot;dispositivos&quot;, conectados ao sistema, por exemplo seu teclado e mouse. Não vamos entrar em detalhes no porque e como o Linux organiza essas coisas, mas é importante por agora entender que esses diretórios possuem algum significado para o sistema operacional.</p>
+<p>O diretório <code>home</code> guarda os arquivos de cada usuário. Cada usuário possui uma pasta dentro de <code>home</code>.</p>
+<p>Dentro do diretório do usuário temos então arquivos exclusivos àquele usuário, como suas configurações, seus arquivos, programas instalados apenas para o usuário, etc. Esse diretório é representado como home do usuário pelo símbolo <code>~</code> e é normalmente o diretório padrão quando uma sessão do Shell se inicia.</p>
+<p>Com essa base, estamos prontos para manipular diretórios.</p>
+<h3 id="organizando-um-projeto">Organizando um projeto <a class="heading-anchor" href="#organizando-um-projeto" aria-label="Link to section">#</a></h3>
+<figure class="media-figure"><img src="../resources/shell_sequence.png" alt="Sequência de comandos para organizar um projeto no shell" loading="lazy"></figure>
+<p>Digamos que você precise fazer um trabalho da faculdade, normalmente criaria uma pasta clicando com botão direito... etc etc etc.</p>
+<p>Aqui, a partir do diretório home do seu usuário (se você se perdeu, basta executar <code>cd</code> sem argumento algum que ele voltará para o <code>~</code>), vamos executar o comando <code>mkdir</code> (&quot;make directory&quot;, ou &quot;crie/faça um diretório&quot;) e passar o nome da nossa pasta (diretório). Por exemplo:</p>
+<div class="code-block"><span class="code-lang">bash</span><pre><code class="language-bash">mkdir exemplo_de_pasta_ou_diretorio
+ls
+cd exemplo_de_pasta_ou_diretorio</code></pre></div>
+<p>Existem diversos comandos presentes no shell, e podemos instalar mais programas. Na verdade, os comandos são também programas que o Shell chama e executa. Esses programas estão registrados na configuração do Shell, dessa forma ele consegue os encontrar e executar, e podemos também registrar nosso próprios programas nessa configuração do sistema para executar apenas com o nome deles, como fizemos com <code>echo</code>, e outros.</p>
+<p>Ainda que existam diversos comandos, e para isso recomendo fortemente algum guia de consulta de comandos linux, já vimos os pontos principais relacionados ao uso do Shell. Comandos podem ou não receber argumentos (como o texto que inserimos para aparecer na tela ou para escrever no arquivo) e opções (que normalmente são precedidos por <code>-</code> ou <code>--</code>).</p>
+<p>Então usar o Shell é basicamente isso, ter em mente uma série de comandos e um manual de referência por perto (hoje em dia o chatgpt é incrível pra isso, mas uma lista impressa na parede é bem mais charmosa na minha opinião).</p>
+<h2 id="shell-scripting">Shell scripting <a class="heading-anchor" href="#shell-scripting" aria-label="Link to section">#</a></h2>
+<p>Agora que aprendemos a como usar o Shell de forma interativa, ou seja, passando comandos e aguardando respostas, vamos aprender como utilizar a linguagem do Shell para escrever scripts de automação, para por exemplo, organizar arquivos em uma pasta em várias pastas.</p>
+<p>Scripts desse tipo são muito utilizados para criar scripts de configuração automática de máquinas, fazer o processo de instalação de programas e sistemas complexos ou até mesmo facilitar o funcionamento de aplicações, utilizando a interface nativa do Shell, ao invés de precisar implementar soluções novas para interagir com as chamadas de sistema.</p>
+<h2 id="programas-pacotes-e-gerenciadores-de-pacotes">Programas, pacotes e gerenciadores de pacotes <a class="heading-anchor" href="#programas-pacotes-e-gerenciadores-de-pacotes" aria-label="Link to section">#</a></h2>
+<p>Como citado antes, podemos escrever nossos próprios programas para extender as capacidades do Shell, mas também podemos instalar programas usando gerenciador de pacotes. Esses programas são normalmente associados a configuração do sistema de tal forma que podemos executá-los pelo Shell como se fossem comandos do Shell.</p>
+<p>Um exemplo é o programa <code>cowsay</code>, que permite escrever mensagens como diálogos de uma vaca. Completamente inútil não é? Mas isso é muito mais legal que clicar em janelas.. talvez.. eu acho...</p>
+<p>Afinal, qual motivação em aprender o Shell se não algo assim?</p>
+<p>Mas para saber mais sobre isso, precisamos de um artigo especial para falar de Linux, Distros e como fazer coisas na sua distro favorita.</p>
+<figure class="media-figure"><img src="../resources/gotta_move.jpg" alt="Gotta move" loading="lazy"></figure>
+    </div>
+    <hr class="ascii-divider" aria-hidden="true">
+    <nav class="post-pager" aria-label="Post navigation"><a href="why-you-could-contribute.html">&lt;- older: Why you could be contributing</a></nav>
+</article>
+
+            </main>
+
+            <footer class="site-footer">
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <p>&copy; 2026 Gabriel Carvalho Silva · vanilla html/css · <a href="../rss.xml">rss</a></p>
+            </footer>
+        </div>
+    </div>
+    
+</body>
+</html>

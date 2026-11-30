@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{description}}">
+    <title>{{page_title}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="Gabriel Carvalho Silva — Blog RSS" href="{{root_prefix}}rss.xml">
+    <link rel="stylesheet" href="{{root_prefix}}css/style.css">
+    {{extra_head}}
+</head>
+<body class="{{body_class}}">
+    <div class="site-shell">
+        <aside class="sidebar" aria-label="Site navigation">
+            <div class="sidebar-brand">
+                <a class="brand-link" href="{{root_prefix}}index.html">~/gabriel</a>
+                <p class="brand-host">umgabrielcarvalho.me</p>
+            </div>
+            <div class="ascii-rule" aria-hidden="true"></div>
+            <nav>
+                <ul class="nav-list">
+                    {{nav_items}}
+                </ul>
+            </nav>
+            <div class="ascii-rule" aria-hidden="true"></div>
+            <div class="sidebar-meta">
+                <a href="{{root_prefix}}resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
+                <a href="{{root_prefix}}rss.xml">[rss]</a>
+            </div>
+        </aside>
+
+        <div class="main-column">
+            <main id="content">
+                {{content}}
+            </main>
+
+            <footer class="site-footer">
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <p>&copy; {{year}} Gabriel Carvalho Silva · vanilla html/css · <a href="{{root_prefix}}rss.xml">rss</a></p>
+            </footer>
+        </div>
+    </div>
+    {{extra_scripts}}
+</body>
+</html>

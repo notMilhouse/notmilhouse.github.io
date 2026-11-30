@@ -1,0 +1,19 @@
+<section class="blog-index">
+    <header class="section-head">
+        <h1>Blog</h1>
+        <p class="lead">Essays, technical notes, and tutorials in English and Portuguese. (<span id="post-count">{{post_count}}</span> posts · <a href="rss.xml">RSS feed</a>)</p>
+    </header>
+
+    <div class="filter-bar" role="group" aria-label="Filter posts by language">
+        <span class="filter-label">lang:</span>
+        <button type="button" class="term-btn is-active" data-lang-filter="all">[ all ]</button>
+        <button type="button" class="term-btn" data-lang-filter="en">[ en ]</button>
+        <button type="button" class="term-btn" data-lang-filter="pt">[ pt ]</button>
+    </div>
+
+    <hr class="ascii-divider" aria-hidden="true">
+
+    <ul class="post-list" id="post-list">
+        {{post_list}}
+    </ul>
+</section>
