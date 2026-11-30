@@ -27,7 +27,7 @@ No caso do Linux, acima do Kernel (parte central do sistema responsável pela ge
 
 Para utilizar o SO e por fim a máquina, existe um programa que é executado por padrão na maioria dos sistemas Linux que se chama Shell. Shell significa concha, e tal qual uma concha, é como se o Shell encapsulasse, ou melhor, contivesse o sistema operacional por meio de comandos específicos.
 
-![Diagram of where the Shell stands in the communication flow between user and the machine](resources/shell_diagram.png "Onde o Shell fica no fluxo de comunicação entre usuário e máquina")
+![Diagram of where the Shell stands in the communication flow between user and the machine](assets/shell_diagram.png "Onde o Shell fica no fluxo de comunicação entre usuário e máquina")
 
 O Shell é o que chamamos de uma interface por linha de comando (CLI) ou interface baseada em texto. Existem também interfaces gráficas (GUI) que costumam ser mais intuitivas para usuários novatos, porém mais limitadas para o interesse de usuários mais técnicos. Tal qual um clique pode significar a seleção de um arquivo ou fechar uma janela quando ocorre em cima de um ícone específico, em uma CLI comandos específicos realizam ações similares para alcançar os mesmos objetivos finais.
 
@@ -95,7 +95,7 @@ Com essa base, estamos prontos para manipular diretórios.
 
 ### Organizando um projeto
 
-![Sequência de comandos para organizar um projeto no shell](resources/shell_sequence.png)
+![Sequência de comandos para organizar um projeto no shell](assets/shell_sequence.png)
 
 Digamos que você precise fazer um trabalho da faculdade, normalmente criaria uma pasta clicando com botão direito... etc etc etc.
 
@@ -129,4 +129,4 @@ Afinal, qual motivação em aprender o Shell se não algo assim?
 
 Mas para saber mais sobre isso, precisamos de um artigo especial para falar de Linux, Distros e como fazer coisas na sua distro favorita.
 
-![Gotta move](resources/gotta_move.jpg)
+![Gotta move](assets/gotta_move.jpg)

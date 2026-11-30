@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="alternate" type="application/rss+xml" title="Gabriel Carvalho Silva — Blog RSS" href="../rss.xml">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="alternate" type="application/rss+xml" title="Gabriel Carvalho Silva — Blog RSS" href="../../rss.xml">
+    <link rel="stylesheet" href="../../css/style.css">
     
 </head>
 <body class="page-post">
@@ -18,7 +18,7 @@
             <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
             <div class="sidebar-top">
                 <div class="sidebar-brand">
-                    <a class="brand-link" href="../index.html">~/gabriel</a>
+                    <a class="brand-link" href="../../index.html">~/gabriel</a>
                     <p class="brand-host">umgabrielcarvalho.me</p>
                 </div>
                 <label for="nav-toggle" class="nav-toggle-btn" role="button" tabindex="0" aria-label="Toggle navigation menu">
@@ -30,19 +30,19 @@
                 <div class="ascii-rule" aria-hidden="true"></div>
                 <nav>
                     <ul class="nav-list">
-                        <li><span class="nav-prompt" aria-hidden="true"> </span><a href="../index.html">home</a></li>
-<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../about.html">whoami</a></li>
-<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../resume.html">resume</a></li>
-<li class="is-active"><span class="nav-prompt" aria-hidden="true">&gt;</span><a href="../blog.html" aria-current="page">blog</a></li>
-<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../outreach.html">outreach</a></li>
-<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../contact.html">contact</a></li>
+                        <li><span class="nav-prompt" aria-hidden="true"> </span><a href="../../index.html">home</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../../about.html">whoami</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../../resume.html">resume</a></li>
+<li class="is-active"><span class="nav-prompt" aria-hidden="true">&gt;</span><a href="../../blog.html" aria-current="page">blog</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../../outreach.html">outreach</a></li>
+<li><span class="nav-prompt" aria-hidden="true"> </span><a href="../../contact.html">contact</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="https://www.youtube.com/@umgabrielcarvalho" target="_blank" rel="noopener noreferrer">youtube<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
                     </ul>
                 </nav>
                 <div class="ascii-rule" aria-hidden="true"></div>
                 <div class="sidebar-meta">
-                    <a href="../resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
-                    <a href="../rss.xml">[rss]</a>
+                    <a href="../../resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
+                    <a href="../../rss.xml">[rss]</a>
                 </div>
             </div>
             <div class="ascii-rule mobile-only-rule" aria-hidden="true"></div>
@@ -51,7 +51,7 @@
         <div class="main-column">
             <main id="content">
                 <article class="prose post-article">
-    <p class="breadcrumb"><a href="../blog.html">&lt;- back to blog</a></p>
+    <p class="breadcrumb"><a href="../../blog.html">&lt;- back to blog</a></p>
     <header class="post-header">
         <h1>Tutorial de Shell — Edição Installfest</h1>
         <div class="post-meta">
@@ -88,7 +88,7 @@
 <p>Para abstrair a camada física do computador, sistemas operacionais foram criados a fim de automatizar a gestão dos recursos de memória e processamento, por exemplo. Dessa forma, &quot;em cima&quot; do sistema operacional, algumas interfaces são implementadas para facilitar a utilização desses recursos por meio do SO.</p>
 <p>No caso do Linux, acima do Kernel (parte central do sistema responsável pela gestão dos recursos), está disponível uma coleção de chamadas de sistema que pode ser utilizada por programas para se comunicar com o SO. Essas chamadas de sistema são encapsuladas, por exemplo, pela biblioteca padrão da linguagem C. Permitindo que programas sejam escritos utilizando as funções dessa biblioteca.</p>
 <p>Para utilizar o SO e por fim a máquina, existe um programa que é executado por padrão na maioria dos sistemas Linux que se chama Shell. Shell significa concha, e tal qual uma concha, é como se o Shell encapsulasse, ou melhor, contivesse o sistema operacional por meio de comandos específicos.</p>
-<figure class="media-figure"><img src="../resources/shell_diagram.png" alt="Diagram of where the Shell stands in the communication flow between user and the machine" loading="lazy"><figcaption>Onde o Shell fica no fluxo de comunicação entre usuário e máquina</figcaption></figure>
+<figure class="media-figure"><img src="assets/shell_diagram.png" alt="Diagram of where the Shell stands in the communication flow between user and the machine" loading="lazy"><figcaption>Onde o Shell fica no fluxo de comunicação entre usuário e máquina</figcaption></figure>
 <p>O Shell é o que chamamos de uma interface por linha de comando (CLI) ou interface baseada em texto. Existem também interfaces gráficas (GUI) que costumam ser mais intuitivas para usuários novatos, porém mais limitadas para o interesse de usuários mais técnicos. Tal qual um clique pode significar a seleção de um arquivo ou fechar uma janela quando ocorre em cima de um ícone específico, em uma CLI comandos específicos realizam ações similares para alcançar os mesmos objetivos finais.</p>
 <p>Além disso, o Shell também é o nome que se dá a linguagem shell, muito utilizada para escrevar programas utilitários para o sistema.</p>
 <p>Nesse artigo vamos aprender sobre o shell, um pouco de como o Linux gerencia os programas disponíveis e como escrever scripts shell para criar utilitários simples. Apesar de introdutório, esse tutorial deveria ser suficiente para te ensinar os fundamentos necessários para começar o caminho na computação de forma com algumas vantagens.</p>
@@ -122,7 +122,7 @@
 <p>Dentro do diretório do usuário temos então arquivos exclusivos àquele usuário, como suas configurações, seus arquivos, programas instalados apenas para o usuário, etc. Esse diretório é representado como home do usuário pelo símbolo <code>~</code> e é normalmente o diretório padrão quando uma sessão do Shell se inicia.</p>
 <p>Com essa base, estamos prontos para manipular diretórios.</p>
 <h3 id="organizando-um-projeto">Organizando um projeto <a class="heading-anchor" href="#organizando-um-projeto" aria-label="Link to section">#</a></h3>
-<figure class="media-figure"><img src="../resources/shell_sequence.png" alt="Sequência de comandos para organizar um projeto no shell" loading="lazy"></figure>
+<figure class="media-figure"><img src="assets/shell_sequence.png" alt="Sequência de comandos para organizar um projeto no shell" loading="lazy"></figure>
 <p>Digamos que você precise fazer um trabalho da faculdade, normalmente criaria uma pasta clicando com botão direito... etc etc etc.</p>
 <p>Aqui, a partir do diretório home do seu usuário (se você se perdeu, basta executar <code>cd</code> sem argumento algum que ele voltará para o <code>~</code>), vamos executar o comando <code>mkdir</code> (&quot;make directory&quot;, ou &quot;crie/faça um diretório&quot;) e passar o nome da nossa pasta (diretório). Por exemplo:</p>
 <div class="code-block"><span class="code-lang">bash</span><pre><code class="language-bash">mkdir exemplo_de_pasta_ou_diretorio
@@ -139,20 +139,20 @@ ls
 <p>Um exemplo é o programa <code>cowsay</code>, que permite escrever mensagens como diálogos de uma vaca. Completamente inútil não é? Mas isso é muito mais legal que clicar em janelas.. talvez.. eu acho...</p>
 <p>Afinal, qual motivação em aprender o Shell se não algo assim?</p>
 <p>Mas para saber mais sobre isso, precisamos de um artigo especial para falar de Linux, Distros e como fazer coisas na sua distro favorita.</p>
-<figure class="media-figure"><img src="../resources/gotta_move.jpg" alt="Gotta move" loading="lazy"></figure>
+<figure class="media-figure"><img src="assets/gotta_move.jpg" alt="Gotta move" loading="lazy"></figure>
     </div>
     <hr class="ascii-divider" aria-hidden="true">
-    <nav class="post-pager" aria-label="Post navigation"><a href="why-you-could-contribute.html">&lt;- older: Why you could be contributing</a></nav>
+    <nav class="post-pager" aria-label="Post navigation"><a href="../../blog/why-you-could-contribute/">&lt;- older: Why you could be contributing</a></nav>
 </article>
 
             </main>
 
             <footer class="site-footer">
                 <div class="ascii-rule" aria-hidden="true"></div>
-                <p>&copy; 2026 Gabriel Carvalho Silva · vanilla html/css · <a href="../rss.xml">rss</a></p>
+                <p>&copy; 2026 Gabriel Carvalho Silva · vanilla html/css · <a href="../../rss.xml">rss</a></p>
             </footer>
         </div>
     </div>
-    <script src="../js/code-annotate.js" defer></script>
+    <script src="../../js/code-annotate.js" defer></script>
 </body>
 </html>

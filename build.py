@@ -18,6 +18,7 @@ import argparse
 import html
 import http.server
 import re
+import shutil
 import socketserver
 import unicodedata
 from dataclasses import dataclass, field
@@ -77,6 +78,9 @@ class Post:
     has_annotated_code: bool = False
     reading_minutes: int = 1
     url: str = ""
+    is_bundle: bool = False
+    root_prefix: str = "../"
+    assets_dir: Path | None = None
 
 
 @dataclass
@@ -138,10 +142,12 @@ def estimate_reading_time(markdown_text: str) -> int:
     return max(1, round(words / 210))
 
 
-def resolve_asset_url(url: str, root_prefix: str) -> str:
-    """Prefix relative local URLs (like `resources/img.png`) with `root_prefix`."""
+def resolve_asset_url(url: str, root_prefix: str, is_bundle: bool = False) -> str:
+    """Resolve local URLs: keep bundle-local `assets/...` relative; prefix root-relative paths."""
     if not url or url.startswith(("http://", "https://", "mailto:", "#", "/", "data:")):
         return url
+    if is_bundle and (url.startswith("assets/") or url.startswith("./assets/")):
+        return url[2:] if url.startswith("./") else url
     return f"{root_prefix}{url}"
 
 
@@ -466,8 +472,9 @@ def render_code_block_html(raw_code: str, lang: str, annotate: bool, caption: st
 class MarkdownParser:
     """Small, readable Markdown-to-HTML converter with optional Pygments syntax highlighting."""
 
-    def __init__(self, root_prefix: str = "") -> None:
+    def __init__(self, root_prefix: str = "", is_bundle: bool = False) -> None:
         self.root_prefix = root_prefix
+        self.is_bundle = is_bundle
         self.toc: list[TocEntry] = []
         self.has_mermaid: bool = False
         self.has_annotated_code: bool = False
@@ -584,8 +591,12 @@ class MarkdownParser:
                 while i < n and lines[i].strip().startswith(">"):
                     quote_lines.append(re.sub(r"^>\s?", "", lines[i].lstrip()))
                     i += 1
-                sub_parser = MarkdownParser(root_prefix=self.root_prefix)
+                sub_parser = MarkdownParser(root_prefix=self.root_prefix, is_bundle=self.is_bundle)
                 inner_html, _ = sub_parser.parse("\n".join(quote_lines))
+                if sub_parser.has_mermaid:
+                    self.has_mermaid = True
+                if sub_parser.has_annotated_code:
+                    self.has_annotated_code = True
                 html_blocks.append(f"<blockquote>{inner_html}</blockquote>")
                 continue
 
@@ -609,7 +620,7 @@ class MarkdownParser:
             standalone_img = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"([^\"]*)\")?\)\s*$", stripped)
             if standalone_img:
                 alt, src, caption = standalone_img.groups()
-                resolved = html.escape(resolve_asset_url(src, self.root_prefix))
+                resolved = html.escape(resolve_asset_url(src, self.root_prefix, self.is_bundle))
                 alt_esc = html.escape(alt)
                 cap_html = f"<figcaption>{html.escape(caption)}</figcaption>" if caption else ""
                 html_blocks.append(
@@ -645,7 +656,7 @@ class MarkdownParser:
 
         def repl(match: re.Match[str]) -> str:
             attr, quote, url = match.group(1), match.group(2), match.group(3)
-            return f'{attr}={quote}{resolve_asset_url(url, self.root_prefix)}{quote}'
+            return f'{attr}={quote}{resolve_asset_url(url, self.root_prefix, self.is_bundle)}{quote}'
 
         return re.sub(r'\b(src|href)=(["\'])([^"\']+)\2', repl, block)
 
@@ -739,7 +750,7 @@ class MarkdownParser:
         # 2. Inline images ![alt](src)
         def repl_img(m: re.Match[str]) -> str:
             alt = html.escape(m.group(1))
-            src = html.escape(resolve_asset_url(m.group(2), self.root_prefix))
+            src = html.escape(resolve_asset_url(m.group(2), self.root_prefix, self.is_bundle))
             return store(f'<img src="{src}" alt="{alt}" loading="lazy">')
 
         text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", repl_img, text)
@@ -748,7 +759,7 @@ class MarkdownParser:
         def repl_link(m: re.Match[str]) -> str:
             label_raw, url_raw = m.group(1), m.group(2)
             label_html = self._format_emphasis(html.escape(label_raw))
-            resolved_url = resolve_asset_url(url_raw, self.root_prefix)
+            resolved_url = resolve_asset_url(url_raw, self.root_prefix, self.is_bundle)
             escaped_url = html.escape(resolved_url)
             is_external = url_raw.startswith(("http://", "https://"))
             if is_external:
@@ -833,28 +844,40 @@ def load_posts(include_drafts: bool) -> list[Post]:
     if not POSTS_DIR.exists():
         return posts
 
-    for md_file in sorted(POSTS_DIR.glob("*.md")):
+    # Discover both per-post bundles (`content/posts/<slug>/index.md`) and flat files (`content/posts/<slug>.md`)
+    sources: list[tuple[Path, bool, str]] = []
+    for entry in sorted(POSTS_DIR.iterdir()):
+        if entry.is_dir() and (entry / "index.md").exists():
+            sources.append((entry / "index.md", True, entry.name))
+        elif entry.is_file() and entry.suffix == ".md":
+            sources.append((entry, False, entry.stem))
+
+    for md_file, is_bundle, default_name in sources:
         raw = md_file.read_text(encoding="utf-8")
         meta, body_md = parse_frontmatter(raw)
         is_draft = meta.get("draft", "false").lower() in ("true", "1", "yes")
         if is_draft and not include_drafts:
             continue
 
-        slug = meta.get("slug") or slugify(md_file.stem)
+        slug = meta.get("slug") or slugify(default_name)
         date_str = meta.get("date", "2025-01-01")
         try:
             date_obj = datetime.strptime(date_str, "%Y-%m-%d").date()
         except ValueError:
             date_obj = date(2025, 1, 1)
 
+        root_prefix = "../../" if is_bundle else "../"
+        url = f"blog/{slug}/" if is_bundle else f"blog/{slug}.html"
+        assets_dir = (md_file.parent / "assets") if is_bundle and (md_file.parent / "assets").is_dir() else None
+
         tags = [t.strip().lower() for t in meta.get("tags", "").split(",") if t.strip()]
-        parser = MarkdownParser(root_prefix="../")
+        parser = MarkdownParser(root_prefix=root_prefix, is_bundle=is_bundle)
         body_html, toc = parser.parse(body_md)
 
         posts.append(
             Post(
                 slug=slug,
-                title=meta.get("title", md_file.stem.replace("-", " ").title()),
+                title=meta.get("title", default_name.replace("-", " ").title()),
                 date_str=date_str,
                 date_obj=date_obj,
                 lang=meta.get("lang", "en").lower(),
@@ -868,7 +891,10 @@ def load_posts(include_drafts: bool) -> list[Post]:
                 has_mermaid=parser.has_mermaid,
                 has_annotated_code=parser.has_annotated_code,
                 reading_minutes=estimate_reading_time(body_md),
-                url=f"blog/{slug}.html",
+                url=url,
+                is_bundle=is_bundle,
+                root_prefix=root_prefix,
+                assets_dir=assets_dir,
             )
         )
 
@@ -993,29 +1019,33 @@ def build_site(include_drafts: bool = False) -> None:
         (ROOT / "resume.html").write_text(rendered_resume, encoding="utf-8")
         built_pages.append("resume.html")
 
-    # 3. Build blog posts (content/posts/*.md -> blog/<slug>.html)
+    # 3. Build blog posts (`content/posts/<slug>/index.md` -> `blog/<slug>/index.html` + `assets/`,
+    #    and flat `content/posts/<slug>.md` -> `blog/<slug>.html`)
     posts = load_posts(include_drafts=include_drafts)
     BLOG_OUT_DIR.mkdir(exist_ok=True)
 
-    # Clean stale generated post HTML files in blog/
-    expected_files = {f"{p.slug}.html" for p in posts}
-    for existing in BLOG_OUT_DIR.glob("*.html"):
-        if existing.name not in expected_files:
+    # Clean stale generated post HTML files & bundle directories in blog/
+    expected_flat = {f"{p.slug}.html" for p in posts if not p.is_bundle}
+    expected_dirs = {p.slug for p in posts if p.is_bundle}
+    for existing in BLOG_OUT_DIR.iterdir():
+        if existing.is_file() and existing.suffix == ".html" and existing.name not in expected_flat:
             existing.unlink()
+        elif existing.is_dir() and existing.name not in expected_dirs:
+            shutil.rmtree(existing)
 
     for idx, post in enumerate(posts):
         lang_badge = "pt-br" if post.lang.startswith("pt") else post.lang
         tags_html = " ".join(f'<span class="tag">#{html.escape(t)}</span>' for t in post.tags)
         toc_html = render_toc_html(post.toc) if post.toc_enabled else ""
 
-        # Adjacent posts navigation
+        # Adjacent posts navigation (works seamlessly across bundled and flat posts)
         nav_parts: list[str] = []
         if idx + 1 < len(posts):
             older = posts[idx + 1]
-            nav_parts.append(f'<a href="{older.slug}.html">&lt;- older: {html.escape(older.title)}</a>')
+            nav_parts.append(f'<a href="{post.root_prefix}{older.url}">&lt;- older: {html.escape(older.title)}</a>')
         if idx > 0:
             newer = posts[idx - 1]
-            nav_parts.append(f'<a href="{newer.slug}.html">newer: {html.escape(newer.title)} -&gt;</a>')
+            nav_parts.append(f'<a href="{post.root_prefix}{newer.url}">newer: {html.escape(newer.title)} -&gt;</a>')
         post_nav_html = (
             '<nav class="post-pager" aria-label="Post navigation">' + "".join(nav_parts) + "</nav>"
             if nav_parts
@@ -1025,6 +1055,7 @@ def build_site(include_drafts: bool = False) -> None:
         post_inner = render_template(
             post_tpl,
             {
+                "blog_index_href": f"{post.root_prefix}blog.html",
                 "title": html.escape(post.title),
                 "date": html.escape(post.date_str),
                 "lang_badge": html.escape(lang_badge),
@@ -1038,21 +1069,32 @@ def build_site(include_drafts: bool = False) -> None:
 
         post_script_tags: list[str] = []
         if post.has_mermaid:
-            post_script_tags.append('<script type="module" src="../js/mermaid-render.js"></script>')
+            post_script_tags.append(f'<script type="module" src="{post.root_prefix}js/mermaid-render.js"></script>')
         if post.has_annotated_code:
-            post_script_tags.append('<script src="../js/code-annotate.js" defer></script>')
+            post_script_tags.append(f'<script src="{post.root_prefix}js/code-annotate.js" defer></script>')
         post_scripts = "\n    ".join(post_script_tags)
         rendered_post = wrap_base(
             page_title=post.title,
             active_nav="blog",
             content_html=post_inner,
-            root_prefix="../",
+            root_prefix=post.root_prefix,
             lang=post.lang,
             extra_scripts=post_scripts,
             body_class="page-post",
             description=post.summary or post.title,
         )
-        (BLOG_OUT_DIR / f"{post.slug}.html").write_text(rendered_post, encoding="utf-8")
+
+        if post.is_bundle:
+            out_dir = BLOG_OUT_DIR / post.slug
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "index.html").write_text(rendered_post, encoding="utf-8")
+            out_assets = out_dir / "assets"
+            if out_assets.exists():
+                shutil.rmtree(out_assets)
+            if post.assets_dir:
+                shutil.copytree(post.assets_dir, out_assets)
+        else:
+            (BLOG_OUT_DIR / f"{post.slug}.html").write_text(rendered_post, encoding="utf-8")
 
     # 4. Build blog index (blog.html) + RSS feed (rss.xml)
     post_rows: list[str] = []

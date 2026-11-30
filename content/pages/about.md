@@ -19,7 +19,7 @@ Nevertheless, there are many other things in life that catch my attention, speci
 
 As hobbies I love to cook and play the guitar, and I have been doing Judo for some time, though not as consistently as I would like to. I have started running for some years now and it is quite fun after those first minutes in which you just want to hit your head really hard.
 
-If you want to know more about my career, technical notes, or reflections, check out the [blog](blog.html) — I'd suggest starting with the [pilot](blog/pilot.html).
+If you want to know more about my career, technical notes, or reflections, check out the [blog](blog.html) — I'd suggest starting with the [pilot](blog/pilot/).
 
 ---
 
