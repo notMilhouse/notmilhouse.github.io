@@ -15,21 +15,31 @@
 <body class="{{body_class}}">
     <div class="site-shell">
         <aside class="sidebar" aria-label="Site navigation">
-            <div class="sidebar-brand">
-                <a class="brand-link" href="{{root_prefix}}index.html">~/gabriel</a>
-                <p class="brand-host">umgabrielcarvalho.me</p>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a class="brand-link" href="{{root_prefix}}index.html">~/gabriel</a>
+                    <p class="brand-host">umgabrielcarvalho.me</p>
+                </div>
+                <label for="nav-toggle" class="nav-toggle-btn" role="button" tabindex="0" aria-label="Toggle navigation menu">
+                    <span class="menu-open-label">[ menu ]</span>
+                    <span class="menu-close-label">[ close ]</span>
+                </label>
             </div>
-            <div class="ascii-rule" aria-hidden="true"></div>
-            <nav>
-                <ul class="nav-list">
-                    {{nav_items}}
-                </ul>
-            </nav>
-            <div class="ascii-rule" aria-hidden="true"></div>
-            <div class="sidebar-meta">
-                <a href="{{root_prefix}}resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
-                <a href="{{root_prefix}}rss.xml">[rss]</a>
+            <div class="sidebar-drawer">
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <nav>
+                    <ul class="nav-list">
+                        {{nav_items}}
+                    </ul>
+                </nav>
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <div class="sidebar-meta">
+                    <a href="{{root_prefix}}resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
+                    <a href="{{root_prefix}}rss.xml">[rss]</a>
+                </div>
             </div>
+            <div class="ascii-rule mobile-only-rule" aria-hidden="true"></div>
         </aside>
 
         <div class="main-column">

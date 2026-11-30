@@ -7,6 +7,6 @@ description: Personal website of Gabriel Carvalho Silva — Backend Software Eng
 
 # Hi, I am Gabriel.
 
-Backend Software Engineer focused on Software Architecture, Distributed Systems, Developer Experience &amp; Platform Engineering, and Spec-Driven / Agentic AI Development.
+Backend Software Engineer focused on Software Architecture, Distributed Systems, Developer Experience & Platform Engineering, and Spec-Driven / Agentic AI Development.
 
-Alongside industry work, I continue independent research in **Distributed Systems &amp; IoT/IoMT** — evolving my USP Bachelor's Thesis into a privacy-by-design Edge → Fog → Application platform.
+Alongside industry work, I continue independent research in **Distributed Systems & IoT/IoMT** — evolving my USP Bachelor's Thesis into a privacy-by-design Edge → Fog → Application platform.

@@ -106,6 +106,7 @@
     };
 
     const svg = document.getElementById("radar-svg");
+    const radarChips = document.getElementById("radar-chips");
     const statTitle = document.getElementById("stat-title");
     const statContext = document.getElementById("stat-context");
     const statDesc = document.getElementById("stat-desc");
@@ -138,12 +139,13 @@
         if (!svg) return;
         const data = RADAR_DATASETS[mode] || RADAR_DATASETS.domains;
         const count = data.length;
-        const cx = 230;
-        const cy = 165;
-        const maxR = 98;
+        const cx = 215;
+        const cy = 150;
+        const maxR = 94;
         const levels = [0.25, 0.5, 0.75, 1.0];
 
         svg.innerHTML = "";
+        if (radarChips) radarChips.innerHTML = "";
 
         const pointAt = (index, ratio) => {
             const angle = -Math.PI / 2 + (index * 2 * Math.PI) / count;
@@ -190,11 +192,16 @@
 
         const dotEls = [];
         const labelEls = [];
+        const chipEls = [];
 
         const selectAxis = (idx, triggerFilter = false) => {
             activeAxisIndex = idx;
             dotEls.forEach((d, i) => d.classList.toggle("is-active", i === idx));
             labelEls.forEach((l, i) => l.classList.toggle("is-active", i === idx));
+            chipEls.forEach((c, i) => {
+                c.classList.toggle("is-active", i === idx);
+                c.setAttribute("aria-selected", i === idx ? "true" : "false");
+            });
             updateInspector(data[idx]);
             if (triggerFilter && data[idx].skillKey) {
                 applySkillFilter(data[idx].skillKey, true);
@@ -219,13 +226,13 @@
             dotEls.push(dot);
 
             // Place axis labels outside the outer ring
-            const labelPos = pointAt(idx, 1.24);
+            const labelPos = pointAt(idx, 1.22);
             let anchor = "middle";
             if (Math.cos(labelPos.angle) > 0.25) anchor = "start";
             else if (Math.cos(labelPos.angle) < -0.25) anchor = "end";
 
             let dy = 3;
-            if (Math.sin(labelPos.angle) < -0.7) dy = -4;
+            if (Math.sin(labelPos.angle) < -0.7) dy = -3;
             else if (Math.sin(labelPos.angle) > 0.7) dy = 10;
 
             const label = createSvgEl("text", {
@@ -239,6 +246,18 @@
             label.addEventListener("click", () => selectAxis(idx, true));
             svg.appendChild(label);
             labelEls.push(label);
+
+            if (radarChips) {
+                const chipBtn = document.createElement("button");
+                chipBtn.type = "button";
+                chipBtn.className = "radar-chip-btn";
+                chipBtn.setAttribute("role", "tab");
+                chipBtn.setAttribute("aria-selected", "false");
+                chipBtn.textContent = item.label;
+                chipBtn.addEventListener("click", () => selectAxis(idx, false));
+                radarChips.appendChild(chipBtn);
+                chipEls.push(chipBtn);
+            }
         });
 
         selectAxis(Math.min(activeAxisIndex, data.length - 1), false);

@@ -15,35 +15,45 @@
 <body class="page-index">
     <div class="site-shell">
         <aside class="sidebar" aria-label="Site navigation">
-            <div class="sidebar-brand">
-                <a class="brand-link" href="index.html">~/gabriel</a>
-                <p class="brand-host">umgabrielcarvalho.me</p>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a class="brand-link" href="index.html">~/gabriel</a>
+                    <p class="brand-host">umgabrielcarvalho.me</p>
+                </div>
+                <label for="nav-toggle" class="nav-toggle-btn" role="button" tabindex="0" aria-label="Toggle navigation menu">
+                    <span class="menu-open-label">[ menu ]</span>
+                    <span class="menu-close-label">[ close ]</span>
+                </label>
             </div>
-            <div class="ascii-rule" aria-hidden="true"></div>
-            <nav>
-                <ul class="nav-list">
-                    <li class="is-active"><span class="nav-prompt" aria-hidden="true">&gt;</span><a href="index.html" aria-current="page">home</a></li>
+            <div class="sidebar-drawer">
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <nav>
+                    <ul class="nav-list">
+                        <li class="is-active"><span class="nav-prompt" aria-hidden="true">&gt;</span><a href="index.html" aria-current="page">home</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="about.html">whoami</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="resume.html">resume</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="blog.html">blog</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="outreach.html">outreach</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="contact.html">contact</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="https://www.youtube.com/@umgabrielcarvalho" target="_blank" rel="noopener noreferrer">youtube<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
-                </ul>
-            </nav>
-            <div class="ascii-rule" aria-hidden="true"></div>
-            <div class="sidebar-meta">
-                <a href="resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
-                <a href="rss.xml">[rss]</a>
+                    </ul>
+                </nav>
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <div class="sidebar-meta">
+                    <a href="resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
+                    <a href="rss.xml">[rss]</a>
+                </div>
             </div>
+            <div class="ascii-rule mobile-only-rule" aria-hidden="true"></div>
         </aside>
 
         <div class="main-column">
             <main id="content">
                 <article class="prose">
 <h1 id="hi-i-am-gabriel">Hi, I am Gabriel. <a class="heading-anchor" href="#hi-i-am-gabriel" aria-label="Link to section">#</a></h1>
-<p>Backend Software Engineer focused on Software Architecture, Distributed Systems, Developer Experience &amp;amp; Platform Engineering, and Spec-Driven / Agentic AI Development.</p>
-<p>Alongside industry work, I continue independent research in <strong>Distributed Systems &amp;amp; IoT/IoMT</strong> — evolving my USP Bachelor&#x27;s Thesis into a privacy-by-design Edge → Fog → Application platform.</p>
+<p>Backend Software Engineer focused on Software Architecture, Distributed Systems, Developer Experience &amp; Platform Engineering, and Spec-Driven / Agentic AI Development.</p>
+<p>Alongside industry work, I continue independent research in <strong>Distributed Systems &amp; IoT/IoMT</strong> — evolving my USP Bachelor&#x27;s Thesis into a privacy-by-design Edge → Fog → Application platform.</p>
 </article>
             </main>
 

@@ -15,27 +15,37 @@
 <body class="page-resume">
     <div class="site-shell">
         <aside class="sidebar" aria-label="Site navigation">
-            <div class="sidebar-brand">
-                <a class="brand-link" href="index.html">~/gabriel</a>
-                <p class="brand-host">umgabrielcarvalho.me</p>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <a class="brand-link" href="index.html">~/gabriel</a>
+                    <p class="brand-host">umgabrielcarvalho.me</p>
+                </div>
+                <label for="nav-toggle" class="nav-toggle-btn" role="button" tabindex="0" aria-label="Toggle navigation menu">
+                    <span class="menu-open-label">[ menu ]</span>
+                    <span class="menu-close-label">[ close ]</span>
+                </label>
             </div>
-            <div class="ascii-rule" aria-hidden="true"></div>
-            <nav>
-                <ul class="nav-list">
-                    <li><span class="nav-prompt" aria-hidden="true"> </span><a href="index.html">home</a></li>
+            <div class="sidebar-drawer">
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <nav>
+                    <ul class="nav-list">
+                        <li><span class="nav-prompt" aria-hidden="true"> </span><a href="index.html">home</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="about.html">whoami</a></li>
 <li class="is-active"><span class="nav-prompt" aria-hidden="true">&gt;</span><a href="resume.html" aria-current="page">resume</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="blog.html">blog</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="outreach.html">outreach</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="contact.html">contact</a></li>
 <li><span class="nav-prompt" aria-hidden="true"> </span><a href="https://www.youtube.com/@umgabrielcarvalho" target="_blank" rel="noopener noreferrer">youtube<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
-                </ul>
-            </nav>
-            <div class="ascii-rule" aria-hidden="true"></div>
-            <div class="sidebar-meta">
-                <a href="resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
-                <a href="rss.xml">[rss]</a>
+                    </ul>
+                </nav>
+                <div class="ascii-rule" aria-hidden="true"></div>
+                <div class="sidebar-meta">
+                    <a href="resources/resume/main.pdf" target="_blank" rel="noopener noreferrer">[pdf cv<span class="ext-arrow" aria-hidden="true">↗</span>]</a>
+                    <a href="rss.xml">[rss]</a>
+                </div>
             </div>
+            <div class="ascii-rule mobile-only-rule" aria-hidden="true"></div>
         </aside>
 
         <div class="main-column">
@@ -97,7 +107,8 @@
 
         <div class="radar-grid">
             <div class="radar-stage">
-                <svg id="radar-svg" class="radar-svg" viewBox="0 0 460 330" role="img" aria-label="Qualitative radar chart of engineering competencies"></svg>
+                <svg id="radar-svg" class="radar-svg" viewBox="0 0 430 300" role="img" aria-label="Qualitative radar chart of engineering competencies"></svg>
+                <div class="radar-chips" id="radar-chips" role="tablist" aria-label="Select competency to inspect"></div>
             </div>
 
             <div class="stat-inspector" id="stat-inspector" aria-live="polite">
