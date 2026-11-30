@@ -34,6 +34,7 @@
         <p class="sheet-summary">
             Software Engineer building high-performance distributed systems across Kotlin, Java, and Go ecosystems.
             Focused on software architecture, legacy modernization, high-throughput messaging, developer experience &amp; platform engineering, and spec-driven / agentic AI development workflows.
+            Also pursuing ongoing independent research in privacy-by-design Distributed Systems and IoT/IoMT architectures evolving from my USP Bachelor's Thesis.
         </p>
     </section>
 
@@ -220,33 +221,37 @@
                 </details>
             </li>
 
-            <!-- Bachelor Thesis -->
-            <li class="quest-node" data-kind="side" data-lore="core" data-skills="kotlin microservices ddd mqtt postgresql docker sql">
+            <!-- Ongoing Research & Bachelor Thesis -->
+            <li class="quest-node" data-kind="side" data-lore="core" data-skills="kotlin python cpp microservices event-driven ddd mqtt postgresql flyway docker observability platform-dx agentic-ai sql">
                 <details class="quest-details">
                     <summary>
                         <div class="quest-head">
-                            <span class="quest-title">Bachelor Thesis — IoT Smart Scale Architecture</span>
-                            <span class="quest-date">Aug 2025 — Dec 2025</span>
+                            <span class="quest-title">Ongoing Research &amp; Bachelor Thesis — Privacy-by-Design IoT / IoMT Platform</span>
+                            <span class="quest-date">Aug 2025 — Present</span>
                         </div>
                         <div class="quest-sub">
-                            <span class="quest-kind">[THESIS PROJECT]</span>
-                            <span class="muted">University of São Paulo (USP)</span>
+                            <span class="quest-kind">[RESEARCH &amp; THESIS]</span>
+                            <span class="muted">University of São Paulo (USP) · Ongoing (v3.0.0)</span>
                             <span class="quest-toggle-hint"></span>
                         </div>
                     </summary>
                     <div class="quest-body">
                         <ul>
-                            <li><strong>End-to-End System Design:</strong> Architected a complete IoT solution using Domain-Driven Design (DDD) and Hexagonal Architecture for strict decoupling and testability.</li>
-                            <li><strong>Implementation:</strong> Built an MQTT broker (Mosquitto) for real-time ESP32 device messaging, Spring Boot/Kotlin backend, PostgreSQL persistence, and embedded face recognition via TensorFlow Lite.</li>
+                            <li><strong>Edge → Fog → Application Architecture:</strong> Evolved my USP Bachelor's Thesis (IoT Smart Scale PoC, advised by Prof. Dr. Cléver Ricardo Guareis de Farias) into a cluster-ready, multi-metric IoMT platform applying Domain-Driven Design (DDD) and Hexagonal Architecture.</li>
+                            <li><strong>Privacy-by-Design Edge Layer:</strong> Built ESP32-S3 C++17 firmware running 100% on-device facial feature extraction (<code>esp-dl</code> MobileFaceNet) so raw biometric images never leave the device, alongside a Python webcam edge simulator and a declarative YAML + <code>edge-builder</code> CLI for pin-safe firmware orchestration.</li>
+                            <li><strong>Hardened Fog &amp; Application Stack:</strong> Deployed Eclipse Mosquitto with MQTTS TLS 1.3 and least-privilege topic ACLs, feeding a Kotlin/Spring Boot Hexagonal API with PostgreSQL <code>pgvector</code> HNSW matching, JWT/RBAC, device fleet registry, SSE real-time streams, and Prometheus metrics.</li>
+                            <li><strong>Repositories:</strong> <a href="https://github.com/notMilhouse/bachelor-thesis-implementation" target="_blank" rel="noopener noreferrer">bachelor-thesis-implementation<span class="ext-arrow" aria-hidden="true">↗</span></a> · <a href="https://github.com/notMilhouse/bachelor-thesis-writing" target="_blank" rel="noopener noreferrer">bachelor-thesis-writing<span class="ext-arrow" aria-hidden="true">↗</span></a></li>
                         </ul>
                         <div class="quest-stack">
-                            <span data-tag="mqtt">ESP32 / MQTT</span>
+                            <span data-tag="mqtt">ESP32-S3 / MQTTS</span>
+                            <span data-tag="cpp">C++17 / ESP-IDF</span>
                             <span data-tag="kotlin">Kotlin</span>
                             <span>Spring Boot</span>
-                            <span data-tag="postgresql">PostgreSQL</span>
+                            <span data-tag="postgresql">PostgreSQL / pgvector</span>
+                            <span data-tag="python">Python / ONNX</span>
                             <span data-tag="docker">Docker</span>
                             <span data-tag="ddd">DDD / Hexagonal</span>
-                            <span>TensorFlow Lite</span>
+                            <span data-tag="platform-dx">Platform Eng &amp; DX</span>
                         </div>
                     </div>
                 </details>

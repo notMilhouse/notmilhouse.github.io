@@ -9,7 +9,9 @@ description: About Gabriel Carvalho Silva — formally and for real.
 
 I am a Back-end Software Engineer @ [Playlist/ClassPass](https://www.playlist.com/), and I majored as a Bachelor of Science in Computer Science by the [University of São Paulo](https://www5.usp.br/). I am mainly interested in Software Architecture and Systems Design.
 
-I am specially drawn to complex architectural challenges and refactoring projects. Nevertheless, there are many other things in life that catch my attention, specially the simple ones.
+I am specially drawn to complex architectural challenges and refactoring projects. Alongside engineering work in industry, I keep an active research track in **Distributed Systems and IoT / IoMT (Internet of Medical Things)** — building on my USP Bachelor's Thesis (advised by Prof. Dr. Cléver Ricardo Guareis de Farias) on a cost-conscious, privacy-by-design **Edge → Fog → Application** architecture where biometric embeddings are computed on-device (ESP32-S3) rather than transmitting raw images. I continue evolving the platform ([implementation](https://github.com/notMilhouse/bachelor-thesis-implementation) · [thesis paper](https://github.com/notMilhouse/bachelor-thesis-writing)) across security (MQTTS TLS, JWT/RBAC), vector similarity matching (`pgvector`), fleet management, and declarative edge firmware tooling.
+
+Nevertheless, there are many other things in life that catch my attention, specially the simple ones.
 
 <div class="picture picture--cover">
     <img src="resources/me.jpg" alt="A picture of Gabriel Carvalho Silva">
