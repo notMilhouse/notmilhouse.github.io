@@ -55,13 +55,21 @@ Vamos então aprender a utilizar o Shell para navegar pela estrutura de arquivos
 
 Ao abrir o terminal verá algo assim aparecendo:
 
-![Prompt inicial do terminal](resources/shell_intro.png)
+```console annotate "Anatomia do prompt do shell"
+[[umgabrielcarvalho]]{id=user circle color=pink bottom note="nome do usuário"}@mobile-ws [[~/Documents]]{id=dir1 circle color=coral top note="diretório (pasta) atual"} $
 
-Esse texto com as informações mostradas na imagem é o que chamamos de promp to shell. Basicamente é um texto fixo que mostra algumas informações uteis e a partir de onde voce digita comandos e observa resultados.
+umgabrielcarvalho@[[mobile-ws]]{id=host brace color=cyan bottom note="nome do pc"} [[~]]{id=dir2 circle color=coral to=dir1 label="também é o diretório"} $
+```
+
+Esse texto com as informações mostradas acima é o que chamamos de prompt do shell. Basicamente é um texto fixo que mostra algumas informações úteis e a partir de onde você digita comandos e observa resultados.
 
 Um comando simples no Shell se parece com isso:
 
-![Exemplo de comando no shell](resources/shell_sample.png)
+```console annotate "Anatomia de um comando no shell"
+umgabrielcarvalho@mobile-ws ~ $ [[echo]]{id=cmd circle color=coral top note='comando sendo "chamado"'} [[ola pessoal!]]{id=arg brace color=pink bottom note='"entrada" ou "argumento"'}
+[[ola pessoal!]]{id=out box color=cyan bottom note="resultado do comando" to=arg label="impresso por echo"}
+umgabrielcarvalho@mobile-ws ~ $
+```
 
 Usamos o comando `cd`, que significa "change directory", ou "mude de diretório", para navegar entre as pastas do sistema a partir do diretório local.
 

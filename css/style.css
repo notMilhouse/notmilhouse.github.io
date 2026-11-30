@@ -29,6 +29,14 @@
     --diagram-line: #836eb8;
     --diagram-accent: #c57ad3;
     --diagram-edge-label-bg: #0b0b0b;
+
+    /* Code annotation palette (read automatically by js/code-annotate.js) */
+    --ann-purple: #c57ad3;
+    --ann-pink: #f472b6;
+    --ann-coral: #fb7185;
+    --ann-cyan: #67e8f9;
+    --ann-amber: #fbbf24;
+    --ann-green: #6ee7b7;
 }
 
 *,
@@ -198,6 +206,10 @@ hr.ascii-divider {
     color: var(--border-accent);
     user-select: none;
     line-height: 1.25;
+}
+
+.mobile-only-rule {
+    display: none;
 }
 
 .ascii-rule::before,
@@ -370,6 +382,123 @@ code {
     background: transparent;
     color: var(--text);
     font-size: 0.86rem;
+}
+
+.code-caption {
+    margin: 0;
+    padding: 0.45rem 0.9rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Syntax Highlighting Tokens (Pygments build-time classes) */
+.tok-k { color: #c57ad3; font-weight: 700; }  /* keyword */
+.tok-f { color: #67e8f9; }                    /* function / class */
+.tok-b { color: #a78bfa; }                    /* builtin / decorator */
+.tok-s { color: #6ee7b7; }                    /* string */
+.tok-m { color: #fbbf24; }                    /* number */
+.tok-v { color: #f472b6; }                    /* variable / attribute */
+.tok-c { color: #7e749b; font-style: italic; }/* comment */
+.tok-o { color: #b794f4; }                    /* operator */
+.tok-p { color: #6ee7b7; }                    /* shell prompt */
+.tok-out { color: #a89fc4; }                  /* console output */
+
+/* Annotated Code Blocks (circles, boxes, braces, notes & curved SVG arrows) */
+.code-block--annotated {
+    margin: 1.85rem 0;
+}
+
+.code-ann-stage {
+    position: relative;
+    padding: 1.35rem 1.35rem 1.5rem;
+}
+
+.code-scroll {
+    overflow-x: auto;
+    position: relative;
+    z-index: 2;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-accent) var(--bg);
+}
+
+.code-block--annotated pre {
+    padding: 1.75rem 1.25rem;
+    line-height: 2.55;
+}
+
+.code-block--annotated code {
+    text-shadow: 0 0 4px var(--bg-panel), 0 0 2px var(--bg-panel);
+}
+
+.code-ann {
+    position: relative;
+    display: inline;
+    padding: 0.14em 0.22em;
+    border-radius: 2px;
+}
+
+.code-ann--highlight.ann-color-purple { background: rgba(197, 122, 211, 0.2); border-bottom: 1px solid var(--ann-purple); }
+.code-ann--highlight.ann-color-pink   { background: rgba(244, 114, 182, 0.2); border-bottom: 1px solid var(--ann-pink); }
+.code-ann--highlight.ann-color-coral  { background: rgba(251, 113, 133, 0.2); border-bottom: 1px solid var(--ann-coral); }
+.code-ann--highlight.ann-color-cyan   { background: rgba(103, 232, 249, 0.18); border-bottom: 1px solid var(--ann-cyan); }
+.code-ann--highlight.ann-color-amber  { background: rgba(251, 191, 36, 0.18); border-bottom: 1px solid var(--ann-amber); }
+.code-ann--highlight.ann-color-green  { background: rgba(110, 231, 183, 0.18); border-bottom: 1px solid var(--ann-green); }
+
+.code-lane {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.code-lane--top {
+    margin-bottom: 2.15rem;
+}
+
+.code-lane--bottom {
+    margin-top: 2.15rem;
+}
+
+.code-note {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    padding: 0.3rem 0.65rem;
+    background: var(--bg);
+    border: 1px solid var(--border-accent);
+    max-width: 28ch;
+    text-align: center;
+}
+
+.code-note.ann-color-purple { color: var(--ann-purple); border-color: var(--ann-purple); }
+.code-note.ann-color-pink   { color: var(--ann-pink);   border-color: var(--ann-pink); }
+.code-note.ann-color-coral  { color: var(--ann-coral);  border-color: var(--ann-coral); }
+.code-note.ann-color-cyan   { color: var(--ann-cyan);   border-color: var(--ann-cyan); }
+.code-note.ann-color-amber  { color: var(--ann-amber);  border-color: var(--ann-amber); }
+.code-note.ann-color-green  { color: var(--ann-green);  border-color: var(--ann-green); }
+
+.code-ann-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.ann-svg-arrow {
+    opacity: 0.88;
+}
+
+.ann-svg-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
 }
 
 .media-figure,

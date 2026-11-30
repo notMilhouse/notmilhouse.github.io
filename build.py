@@ -25,6 +25,16 @@ from datetime import date, datetime
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
+try:
+    from pygments import lex as pygments_lex
+    from pygments.lexers import get_lexer_by_name
+    from pygments.token import Token
+    from pygments.util import ClassNotFound
+
+    HAS_PYGMENTS = True
+except ImportError:
+    HAS_PYGMENTS = False
+
 ROOT = Path(__file__).resolve().parent
 TEMPLATES_DIR = ROOT / "templates"
 CONTENT_DIR = ROOT / "content"
@@ -64,8 +74,24 @@ class Post:
     body_html: str = ""
     toc: list[TocEntry] = field(default_factory=list)
     has_mermaid: bool = False
+    has_annotated_code: bool = False
     reading_minutes: int = 1
     url: str = ""
+
+
+@dataclass
+class CodeAnnotation:
+    index: int
+    start: int
+    end: int
+    ann_id: str = ""
+    shape: str = ""  # circle | box | brace | underline | highlight | ""
+    color: str = "purple"  # purple | pink | coral | cyan | amber | green
+    note: str = ""
+    pos: str = "bottom"  # top | bottom
+    targets: list[str] = field(default_factory=list)
+    label: str = ""
+    curve: str = "auto"  # auto | up | down
 
 
 # ---------------------------------------------------------------------------
@@ -120,16 +146,331 @@ def resolve_asset_url(url: str, root_prefix: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Native Markdown Parser (Python stdlib only)
+# Syntax Highlighting (Pygments) & Annotated Code Blocks
+# ---------------------------------------------------------------------------
+
+COLOR_ALIASES = {
+    "purple": "purple",
+    "violet": "purple",
+    "pink": "pink",
+    "magenta": "pink",
+    "coral": "coral",
+    "red": "coral",
+    "cyan": "cyan",
+    "blue": "cyan",
+    "amber": "amber",
+    "yellow": "amber",
+    "orange": "amber",
+    "green": "green",
+    "mint": "green",
+}
+
+SHAPE_FLAGS = {"circle", "box", "brace", "underline", "highlight"}
+
+
+def _parse_ann_attrs(attr_str: str, index: int) -> CodeAnnotation:
+    """Parse `{id=cmd circle color=coral top note="run command" to=arg}`."""
+    ann = CodeAnnotation(index=index, start=0, end=0)
+    # Tokenize key="val", key='val', key=val, or bare flags
+    token_re = re.compile(
+        r"""([a-zA-Z_-]+)\s*=\s*(?:"((?:\\.|[^"])*)"|'((?:\\.|[^'])*)'|([^\s}]+))|([a-zA-Z_-]+)"""
+    )
+    for m in token_re.finditer(attr_str):
+        key, dq_val, sq_val, bare_val, flag = m.groups()
+        if flag:
+            fl = flag.lower()
+            if fl in SHAPE_FLAGS:
+                ann.shape = fl
+            elif fl in ("top", "bottom"):
+                ann.pos = fl
+            elif fl in COLOR_ALIASES:
+                ann.color = COLOR_ALIASES[fl]
+            continue
+
+        k = key.lower()
+        raw_val = dq_val if dq_val is not None else (sq_val if sq_val is not None else (bare_val or ""))
+        val = raw_val.replace('\\"', '"').replace("\\'", "'")
+
+        if k == "id":
+            ann.ann_id = val.strip()
+        elif k == "shape" and val.lower() in SHAPE_FLAGS:
+            ann.shape = val.lower()
+        elif k == "color":
+            ann.color = COLOR_ALIASES.get(val.lower(), "purple")
+        elif k == "note":
+            ann.note = val
+        elif k in ("pos", "position") and val.lower() in ("top", "bottom"):
+            ann.pos = val.lower()
+        elif k == "to":
+            ann.targets = [t.strip() for t in val.split(",") if t.strip()]
+        elif k in ("label", "arrow-label"):
+            ann.label = val
+        elif k == "curve" and val.lower() in ("auto", "up", "down"):
+            ann.curve = val.lower()
+
+    # If user attached a note with no explicit shape, give a subtle highlight
+    if not ann.shape and ann.note:
+        ann.shape = "highlight"
+    return ann
+
+
+def parse_code_annotations(raw_code: str) -> tuple[str, list[CodeAnnotation]]:
+    """
+    Extract `[[code]]{attrs}` annotations from raw code.
+    Returns `(clean_code, annotations)` where each annotation has exact char offsets in `clean_code`.
+    Use `\\[[` to emit a literal `[[`.
+    """
+    clean_parts: list[str] = []
+    annotations: list[CodeAnnotation] = []
+    pos = 0
+    clean_len = 0
+    n = len(raw_code)
+
+    while pos < n:
+        # Escaped literal \[[
+        if raw_code.startswith("\\[[", pos):
+            clean_parts.append("[[")
+            clean_len += 2
+            pos += 3
+            continue
+
+        if raw_code.startswith("[[", pos):
+            close_brackets = raw_code.find("]]", pos + 2)
+            if close_brackets != -1 and close_brackets + 2 < n and raw_code[close_brackets + 2] == "{":
+                # Find matching closing '}' respecting quotes
+                j = close_brackets + 3
+                quote_char = None
+                while j < n:
+                    ch = raw_code[j]
+                    if quote_char:
+                        if ch == "\\" and j + 1 < n:
+                            j += 2
+                            continue
+                        if ch == quote_char:
+                            quote_char = None
+                    else:
+                        if ch in ('"', "'"):
+                            quote_char = ch
+                        elif ch == "}":
+                            break
+                    j += 1
+
+                if j < n and raw_code[j] == "}":
+                    snippet = raw_code[pos + 2 : close_brackets]
+                    attr_str = raw_code[close_brackets + 3 : j]
+                    ann = _parse_ann_attrs(attr_str, index=len(annotations) + 1)
+                    ann.start = clean_len
+                    ann.end = clean_len + len(snippet)
+                    annotations.append(ann)
+                    clean_parts.append(snippet)
+                    clean_len += len(snippet)
+                    pos = j + 1
+                    continue
+
+        clean_parts.append(raw_code[pos])
+        clean_len += 1
+        pos += 1
+
+    return "".join(clean_parts), annotations
+
+
+def _token_css_class(ttype: object) -> str:
+    """Map a Pygments TokenType to a compact semantic CSS class."""
+    if not HAS_PYGMENTS or ttype is None:
+        return ""
+    if ttype in Token.Comment:
+        return "tok-c"
+    if ttype in Token.Keyword:
+        return "tok-k"
+    if ttype in Token.Literal.String:
+        return "tok-s"
+    if ttype in Token.Literal.Number:
+        return "tok-m"
+    if ttype in Token.Name.Function or ttype in Token.Name.Class or ttype in Token.Name.Namespace:
+        return "tok-f"
+    if ttype in Token.Name.Builtin or ttype in Token.Name.Decorator:
+        return "tok-b"
+    if ttype in Token.Name.Variable or ttype in Token.Name.Attribute or ttype in Token.Name.Tag:
+        return "tok-v"
+    if ttype in Token.Operator:
+        return "tok-o"
+    if ttype in Token.Generic.Prompt:
+        return "tok-p"
+    if ttype in Token.Generic.Output:
+        return "tok-out"
+    return ""
+
+
+def _lex_code(clean_code: str, lang: str) -> list[tuple[str, str]]:
+    """Return a list of `(css_class, text)` pairs matching `clean_code` character-for-character."""
+    if not HAS_PYGMENTS or not lang or lang in ("text", "plain", "txt"):
+        return [("", clean_code)]
+    try:
+        # ensurenl=True prevents lexers like BashSessionLexer (`console`) from dropping
+        # a trailing prompt-only line that has no newline at EOF.
+        lexer = get_lexer_by_name(lang, stripnl=False, ensurenl=True)
+    except ClassNotFound:
+        return [("", clean_code)]
+
+    tokens = [(_token_css_class(ttype), val) for ttype, val in pygments_lex(clean_code, lexer) if val]
+    # Remove the single synthetic trailing newline added by ensurenl=True
+    if tokens and not clean_code.endswith("\n") and tokens[-1][1].endswith("\n"):
+        cls, val = tokens[-1]
+        trimmed = val[:-1]
+        if trimmed:
+            tokens[-1] = (cls, trimmed)
+        else:
+            tokens.pop()
+
+    # Safety invariant: never allow a lexer quirk to shift or drop characters
+    if "".join(val for _, val in tokens) != clean_code:
+        return [("", clean_code)]
+    return tokens or [("", clean_code)]
+
+
+def render_highlighted_code(clean_code: str, lang: str, annotations: list[CodeAnnotation]) -> str:
+    """Render Pygments syntax-highlighted HTML with inline annotation spans cleanly wrapped."""
+    tokens = _lex_code(clean_code, lang)
+
+    if not annotations:
+        out: list[str] = []
+        for cls, val in tokens:
+            esc = html.escape(val)
+            out.append(f'<span class="{cls}">{esc}</span>' if cls else esc)
+        return "".join(out)
+
+    # Collect boundary offsets so tokens split cleanly at annotation starts & ends
+    boundaries: set[int] = {0, len(clean_code)}
+    starts_at: dict[int, list[CodeAnnotation]] = {}
+    ends_at: dict[int, list[CodeAnnotation]] = {}
+    for ann in annotations:
+        boundaries.add(ann.start)
+        boundaries.add(ann.end)
+        starts_at.setdefault(ann.start, []).append(ann)
+        ends_at.setdefault(ann.end, []).append(ann)
+
+    # Split tokens at any boundary offset
+    pieces: list[tuple[int, int, str, str]] = []  # (start, end, cls, text)
+    offset = 0
+    sorted_bounds = sorted(boundaries)
+    b_idx = 0
+    for cls, val in tokens:
+        t_start = offset
+        t_end = offset + len(val)
+        while b_idx < len(sorted_bounds) and sorted_bounds[b_idx] <= t_start:
+            b_idx += 1
+        cur = t_start
+        k = b_idx
+        while k < len(sorted_bounds) and sorted_bounds[k] < t_end:
+            cut = sorted_bounds[k]
+            pieces.append((cur, cut, cls, val[cur - t_start : cut - t_start]))
+            cur = cut
+            k += 1
+        if cur < t_end:
+            pieces.append((cur, t_end, cls, val[cur - t_start :]))
+        offset = t_end
+
+    def open_ann_tag(ann: CodeAnnotation) -> str:
+        classes = ["code-ann", f"ann-color-{ann.color}"]
+        if ann.shape:
+            classes.append(f"code-ann--{ann.shape}")
+        attrs = [
+            f'class="{" ".join(classes)}"',
+            f'data-ann-idx="{ann.index}"',
+            f'data-ann-color="{html.escape(ann.color)}"',
+        ]
+        if ann.ann_id:
+            attrs.append(f'data-ann-id="{html.escape(ann.ann_id)}"')
+        if ann.shape:
+            attrs.append(f'data-ann-shape="{html.escape(ann.shape)}"')
+        if ann.note:
+            attrs.append(f'data-ann-note-pos="{html.escape(ann.pos)}"')
+        if ann.targets:
+            attrs.append(f'data-ann-to="{html.escape(",".join(ann.targets))}"')
+        if ann.label:
+            attrs.append(f'data-ann-label="{html.escape(ann.label)}"')
+        if ann.curve != "auto":
+            attrs.append(f'data-ann-curve="{html.escape(ann.curve)}"')
+        return f"<span {' '.join(attrs)}>"
+
+    html_out: list[str] = []
+    for p_start, p_end, cls, text_piece in pieces:
+        for ann in starts_at.get(p_start, []):
+            html_out.append(open_ann_tag(ann))
+        esc = html.escape(text_piece)
+        html_out.append(f'<span class="{cls}">{esc}</span>' if cls else esc)
+        for _ in ends_at.get(p_end, []):
+            html_out.append("</span>")
+
+    return "".join(html_out)
+
+
+def render_code_block_html(raw_code: str, lang: str, annotate: bool, caption: str) -> str:
+    """Render either a standard syntax-highlighted code block or an annotated code figure."""
+    if annotate:
+        clean_code, annotations = parse_code_annotations(raw_code)
+    else:
+        clean_code, annotations = raw_code, []
+
+    code_html = render_highlighted_code(clean_code, lang, annotations)
+    lang_attr = f' class="language-{html.escape(lang)}"' if lang else ""
+    lang_label = f'<span class="code-lang">{html.escape(lang)}</span>' if lang else ""
+
+    if not annotate:
+        cap_html = f'<figcaption class="code-caption">{html.escape(caption)}</figcaption>' if caption else ""
+        if cap_html:
+            return (
+                f'<figure class="code-block">{lang_label}'
+                f"<pre><code{lang_attr}>{code_html}</code></pre>{cap_html}</figure>"
+            )
+        return f'<div class="code-block">{lang_label}<pre><code{lang_attr}>{code_html}</code></pre></div>'
+
+    top_notes = [a for a in annotations if a.note and a.pos == "top"]
+    bottom_notes = [a for a in annotations if a.note and a.pos != "top"]
+
+    def render_lane(lane_notes: list[CodeAnnotation], lane_pos: str) -> str:
+        if not lane_notes:
+            return ""
+        chips: list[str] = []
+        for ann in lane_notes:
+            id_attr = f' data-note-id="{html.escape(ann.ann_id)}"' if ann.ann_id else ""
+            chips.append(
+                f'<span class="code-note ann-color-{html.escape(ann.color)}" '
+                f'data-for-idx="{ann.index}" data-ann-color="{html.escape(ann.color)}"{id_attr}>'
+                f"{html.escape(ann.note)}</span>"
+            )
+        return f'<div class="code-lane code-lane--{lane_pos}">{"".join(chips)}</div>'
+
+    top_lane_html = render_lane(top_notes, "top")
+    bottom_lane_html = render_lane(bottom_notes, "bottom")
+    cap_html = f'<figcaption class="code-caption">{html.escape(caption)}</figcaption>' if caption else ""
+
+    return (
+        f'<figure class="code-block code-block--annotated" data-annotated-code="true">'
+        f"{lang_label}"
+        f'<div class="code-ann-stage">'
+        f"{top_lane_html}"
+        f'<div class="code-scroll"><pre><code{lang_attr}>{code_html}</code></pre></div>'
+        f"{bottom_lane_html}"
+        f'<svg class="code-ann-svg" aria-hidden="true"></svg>'
+        f"</div>"
+        f"{cap_html}"
+        f"</figure>"
+    )
+
+
+# ---------------------------------------------------------------------------
+# Native Markdown Parser (Python stdlib + optional Pygments)
 # ---------------------------------------------------------------------------
 
 class MarkdownParser:
-    """Small, readable Markdown-to-HTML converter with zero external dependencies."""
+    """Small, readable Markdown-to-HTML converter with optional Pygments syntax highlighting."""
 
     def __init__(self, root_prefix: str = "") -> None:
         self.root_prefix = root_prefix
         self.toc: list[TocEntry] = []
         self.has_mermaid: bool = False
+        self.has_annotated_code: bool = False
         self._slug_counts: dict[str, int] = {}
 
     def _unique_slug(self, text: str) -> str:
@@ -141,6 +482,7 @@ class MarkdownParser:
     def parse(self, text: str) -> tuple[str, list[TocEntry]]:
         self.toc = []
         self.has_mermaid = False
+        self.has_annotated_code = False
         self._slug_counts = {}
         lines = text.replace("\r\n", "\n").split("\n")
         html_blocks: list[str] = []
@@ -156,11 +498,15 @@ class MarkdownParser:
                 i += 1
                 continue
 
-            # Fenced code block ```lang (and Mermaid diagrams ```mermaid "optional caption")
-            fence_match = re.match(r'^```(\w[\w+-]*)?(?:\s+"([^"]*)")?\s*$', stripped)
+            # Fenced code block: ```lang [annotate] ["optional caption"]
+            fence_match = re.match(
+                r'^```(?P<lang>[\w+-]+)?(?:\s+(?P<flag>annotate))?(?:\s+"(?P<caption>[^"]*)")?(?:\s+(?P<flag2>annotate))?\s*$',
+                stripped,
+            )
             if fence_match:
-                lang = (fence_match.group(1) or "").lower()
-                caption = fence_match.group(2) or ""
+                lang = (fence_match.group("lang") or "").lower()
+                is_annotated = bool(fence_match.group("flag") or fence_match.group("flag2"))
+                caption = fence_match.group("caption") or ""
                 code_lines: list[str] = []
                 i += 1
                 while i < n and not lines[i].strip().startswith("```"):
@@ -183,12 +529,9 @@ class MarkdownParser:
                     )
                     continue
 
-                code_html = html.escape(raw_code)
-                lang_attr = f' class="language-{html.escape(lang)}"' if lang else ""
-                lang_label = f'<span class="code-lang">{html.escape(lang)}</span>' if lang else ""
-                html_blocks.append(
-                    f'<div class="code-block">{lang_label}<pre><code{lang_attr}>{code_html}</code></pre></div>'
-                )
+                if is_annotated:
+                    self.has_annotated_code = True
+                html_blocks.append(render_code_block_html(raw_code, lang, is_annotated, caption))
                 continue
 
             # Raw HTML block passthrough (lines starting with <tag)
@@ -523,6 +866,7 @@ def load_posts(include_drafts: bool) -> list[Post]:
                 body_html=body_html,
                 toc=toc,
                 has_mermaid=parser.has_mermaid,
+                has_annotated_code=parser.has_annotated_code,
                 reading_minutes=estimate_reading_time(body_md),
                 url=f"blog/{slug}.html",
             )
@@ -613,11 +957,12 @@ def build_site(include_drafts: bool = False) -> None:
             body_cls = meta.get("body_class", f"page-{md_file.stem}")
 
             article_html = f'<article class="prose">\n{body_html}\n</article>'
-            extra_scripts = (
-                '<script type="module" src="js/mermaid-render.js"></script>'
-                if parser.has_mermaid
-                else ""
-            )
+            script_tags: list[str] = []
+            if parser.has_mermaid:
+                script_tags.append('<script type="module" src="js/mermaid-render.js"></script>')
+            if parser.has_annotated_code:
+                script_tags.append('<script src="js/code-annotate.js" defer></script>')
+            extra_scripts = "\n    ".join(script_tags)
             rendered = wrap_base(
                 page_title=title,
                 active_nav=nav_key,
@@ -691,11 +1036,12 @@ def build_site(include_drafts: bool = False) -> None:
             },
         )
 
-        post_scripts = (
-            '<script type="module" src="../js/mermaid-render.js"></script>'
-            if post.has_mermaid
-            else ""
-        )
+        post_script_tags: list[str] = []
+        if post.has_mermaid:
+            post_script_tags.append('<script type="module" src="../js/mermaid-render.js"></script>')
+        if post.has_annotated_code:
+            post_script_tags.append('<script src="../js/code-annotate.js" defer></script>')
+        post_scripts = "\n    ".join(post_script_tags)
         rendered_post = wrap_base(
             page_title=post.title,
             active_nav="blog",

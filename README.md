@@ -22,7 +22,11 @@ summary: One-line summary shown on the blog index and RSS feed.
 Write your post in Markdown here.
 ```
 
-4. **Add Mermaid diagrams** inside any `.md` page or post (renders the diagram only, never the Mermaid source code; Mermaid JS is only injected on pages that include a diagram):
+4. **Syntax-highlighted & annotated code blocks:**
+   - Standard fenced blocks (` ```kotlin `, ` ```bash `, etc.) are syntax-highlighted at build time with **Pygments** (graceful plain fallback if Pygments is unavailable).
+   - Add `annotate` (` ```bash annotate "Caption" `) to wrap slices in `[[code]]{id=a circle color=coral top note="explanation" to=b label="points to"}` for circles, boxes, curly braces, callout notes, and curved SVG arrows. See the full syntax guide in [docs/CODE_ANNOTATIONS.md](docs/CODE_ANNOTATIONS.md).
+
+5. **Add Mermaid diagrams** inside any `.md` page or post (renders the diagram only, never the Mermaid source code; Mermaid JS is only injected on pages that include a diagram):
 
 ````markdown
 ```mermaid "Optional diagram caption"
@@ -34,7 +38,7 @@ flowchart LR
 
    To customize diagram colors, borders, or corners, edit the `--diagram-*` CSS variables and `.diagram-figure` rules in `css/style.css` (or layout options in `js/mermaid-render.js`).
 
-5. **Build the site:**
+6. **Build the site:**
 
 ```bash
 python3 build.py          # generates all HTML pages, blog/*, blog.html, and rss.xml

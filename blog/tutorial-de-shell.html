@@ -59,7 +59,7 @@
             <span aria-hidden="true">·</span>
             <span class="lang-badge">[pt-br]</span>
             <span aria-hidden="true">·</span>
-            <span>8 min read</span>
+            <span>9 min read</span>
         </div>
         <div class="post-tags"><span class="tag">#linux</span> <span class="tag">#shell</span> <span class="tag">#tutorial</span></div>
     </header>
@@ -102,10 +102,14 @@
 <p>Vamos então aprender a utilizar o Shell para navegar pela estrutura de arquivos do nosso sistema Linux, manipular diretórios (normalmente chamados de pastas em interfaces gráficas) e arquivos e bom... basicamente é só isso que fazemos num computador se você parar pra pensar. Mas, nesse caso, ao invés de vários cliques, vamos ver como ser eficientes com comandos básicos do Shell.</p>
 <h3 id="navegando-o-sistema">Navegando o sistema <a class="heading-anchor" href="#navegando-o-sistema" aria-label="Link to section">#</a></h3>
 <p>Ao abrir o terminal verá algo assim aparecendo:</p>
-<figure class="media-figure"><img src="../resources/shell_intro.png" alt="Prompt inicial do terminal" loading="lazy"></figure>
-<p>Esse texto com as informações mostradas na imagem é o que chamamos de promp to shell. Basicamente é um texto fixo que mostra algumas informações uteis e a partir de onde voce digita comandos e observa resultados.</p>
+<figure class="code-block code-block--annotated" data-annotated-code="true"><span class="code-lang">console</span><div class="code-ann-stage"><div class="code-lane code-lane--top"><span class="code-note ann-color-coral" data-for-idx="2" data-ann-color="coral" data-note-id="dir1">diretório (pasta) atual</span></div><div class="code-scroll"><pre><code class="language-console"><span class="code-ann ann-color-pink code-ann--circle" data-ann-idx="1" data-ann-color="pink" data-ann-id="user" data-ann-shape="circle" data-ann-note-pos="bottom"><span class="tok-p">umgabrielcarvalho</span></span><span class="tok-p">@mobile-ws </span><span class="code-ann ann-color-coral code-ann--circle" data-ann-idx="2" data-ann-color="coral" data-ann-id="dir1" data-ann-shape="circle" data-ann-note-pos="top"><span class="tok-p">~/Documents</span></span><span class="tok-p"> $
+</span><span class="tok-out">
+</span><span class="tok-p">umgabrielcarvalho@</span><span class="code-ann ann-color-cyan code-ann--brace" data-ann-idx="3" data-ann-color="cyan" data-ann-id="host" data-ann-shape="brace" data-ann-note-pos="bottom"><span class="tok-p">mobile-ws</span></span><span class="tok-p"> </span><span class="code-ann ann-color-coral code-ann--circle" data-ann-idx="4" data-ann-color="coral" data-ann-id="dir2" data-ann-shape="circle" data-ann-to="dir1" data-ann-label="também é o diretório"><span class="tok-p">~</span></span><span class="tok-p"> $</span></code></pre></div><div class="code-lane code-lane--bottom"><span class="code-note ann-color-pink" data-for-idx="1" data-ann-color="pink" data-note-id="user">nome do usuário</span><span class="code-note ann-color-cyan" data-for-idx="3" data-ann-color="cyan" data-note-id="host">nome do pc</span></div><svg class="code-ann-svg" aria-hidden="true"></svg></div><figcaption class="code-caption">Anatomia do prompt do shell</figcaption></figure>
+<p>Esse texto com as informações mostradas acima é o que chamamos de prompt do shell. Basicamente é um texto fixo que mostra algumas informações úteis e a partir de onde você digita comandos e observa resultados.</p>
 <p>Um comando simples no Shell se parece com isso:</p>
-<figure class="media-figure"><img src="../resources/shell_sample.png" alt="Exemplo de comando no shell" loading="lazy"></figure>
+<figure class="code-block code-block--annotated" data-annotated-code="true"><span class="code-lang">console</span><div class="code-ann-stage"><div class="code-lane code-lane--top"><span class="code-note ann-color-coral" data-for-idx="1" data-ann-color="coral" data-note-id="cmd">comando sendo &quot;chamado&quot;</span></div><div class="code-scroll"><pre><code class="language-console"><span class="tok-p">umgabrielcarvalho@mobile-ws ~ $ </span><span class="code-ann ann-color-coral code-ann--circle" data-ann-idx="1" data-ann-color="coral" data-ann-id="cmd" data-ann-shape="circle" data-ann-note-pos="top"><span class="tok-b">echo</span></span> <span class="code-ann ann-color-pink code-ann--brace" data-ann-idx="2" data-ann-color="pink" data-ann-id="arg" data-ann-shape="brace" data-ann-note-pos="bottom">ola pessoal!</span>
+<span class="code-ann ann-color-cyan code-ann--box" data-ann-idx="3" data-ann-color="cyan" data-ann-id="out" data-ann-shape="box" data-ann-note-pos="bottom" data-ann-to="arg" data-ann-label="impresso por echo"><span class="tok-out">ola pessoal!</span></span><span class="tok-out">
+</span><span class="tok-p">umgabrielcarvalho@mobile-ws ~ $</span></code></pre></div><div class="code-lane code-lane--bottom"><span class="code-note ann-color-pink" data-for-idx="2" data-ann-color="pink" data-note-id="arg">&quot;entrada&quot; ou &quot;argumento&quot;</span><span class="code-note ann-color-cyan" data-for-idx="3" data-ann-color="cyan" data-note-id="out">resultado do comando</span></div><svg class="code-ann-svg" aria-hidden="true"></svg></div><figcaption class="code-caption">Anatomia de um comando no shell</figcaption></figure>
 <p>Usamos o comando <code>cd</code>, que significa &quot;change directory&quot;, ou &quot;mude de diretório&quot;, para navegar entre as pastas do sistema a partir do diretório local.</p>
 <p>Assim como em interfaces gráficas temos botões, títulos de janelas e outras coisas, na CLI do Shell, temos algumas informações uteis. Por padrão teremos algo assim: <code>[usuario][maquina]:[diretório]$</code>. E, literalmente, cada campo expressa o que se espera, o nome do usuário que fez log in na máquina em questão, e então em qual diretório estamos.</p>
 <p>Ao utilizar o comando <code>ls</code>, conseguimos ver o que temos nesse diretório atual e ao usar o comando <code>cd</code> acompanhado do nome do diretório para onde queremos ir, alteramos o diretório atual e portanto o contexto de execução dos comandos. Ou seja, se executarmos novamente o comando <code>ls</code>, o resultado será referente ao novo diretório onde estamos agora.</p>
@@ -123,7 +127,7 @@
 <p>Aqui, a partir do diretório home do seu usuário (se você se perdeu, basta executar <code>cd</code> sem argumento algum que ele voltará para o <code>~</code>), vamos executar o comando <code>mkdir</code> (&quot;make directory&quot;, ou &quot;crie/faça um diretório&quot;) e passar o nome da nossa pasta (diretório). Por exemplo:</p>
 <div class="code-block"><span class="code-lang">bash</span><pre><code class="language-bash">mkdir exemplo_de_pasta_ou_diretorio
 ls
-cd exemplo_de_pasta_ou_diretorio</code></pre></div>
+<span class="tok-b">cd</span> exemplo_de_pasta_ou_diretorio</code></pre></div>
 <p>Existem diversos comandos presentes no shell, e podemos instalar mais programas. Na verdade, os comandos são também programas que o Shell chama e executa. Esses programas estão registrados na configuração do Shell, dessa forma ele consegue os encontrar e executar, e podemos também registrar nosso próprios programas nessa configuração do sistema para executar apenas com o nome deles, como fizemos com <code>echo</code>, e outros.</p>
 <p>Ainda que existam diversos comandos, e para isso recomendo fortemente algum guia de consulta de comandos linux, já vimos os pontos principais relacionados ao uso do Shell. Comandos podem ou não receber argumentos (como o texto que inserimos para aparecer na tela ou para escrever no arquivo) e opções (que normalmente são precedidos por <code>-</code> ou <code>--</code>).</p>
 <p>Então usar o Shell é basicamente isso, ter em mente uma série de comandos e um manual de referência por perto (hoje em dia o chatgpt é incrível pra isso, mas uma lista impressa na parede é bem mais charmosa na minha opinião).</p>
@@ -149,6 +153,6 @@ cd exemplo_de_pasta_ou_diretorio</code></pre></div>
             </footer>
         </div>
     </div>
-    
+    <script src="../js/code-annotate.js" defer></script>
 </body>
 </html>
