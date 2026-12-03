@@ -811,6 +811,7 @@ def build_nav_html(active_key: str, root_prefix: str) -> str:
         ("outreach", "outreach", f"{root_prefix}outreach.html", False),
         ("contact", "contact", f"{root_prefix}contact.html", False),
         ("youtube", "youtube", "https://www.youtube.com/@umgabrielcarvalho", True),
+        ("github", "github", "https://github.com/notMilhouse", True),
     ]
     rows: list[str] = []
     for key, label, href, external in items:
